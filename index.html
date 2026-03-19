@@ -395,8 +395,34 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
   .fb-cards{grid-template-columns:1fr;}
   .dash-grid{grid-template-columns:1fr;}
   .dash-two-col{grid-template-columns:1fr;}
-  nav,.hero,.section,.case-layout,.dash-layout{padding-left:24px;padding-right:24px;}
+  nav,.hero,.section,.case-layout,.dash-layout,.report-layout,.test-layout,.result-layout{padding-left:24px;padding-right:24px;}
   .stats-strip{gap:40px;flex-wrap:wrap;}
+  .report-summary{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  nav{position:static;flex-direction:column;gap:14px;padding:20px;}
+  .nav-logo{justify-content:center;width:100%;}
+  .nav-links{flex-wrap:wrap;justify-content:center;gap:12px;}
+  .page{padding-top:24px;}
+  .prog-bar{top:0;}
+  .hero-actions{flex-wrap:wrap;}
+  .dash-greeting h1, .lib-title h1, .report-header h1 { font-size: 28px; }
+  .comp-grid,.case-grid,.test-cases-preview,.result-cards,.report-summary{grid-template-columns:1fr;}
+  .stats-strip{flex-direction:column;gap:30px;padding:32px 24px;}
+  .matrix-row{flex-direction:column;align-items:flex-start;gap:16px;}
+  .matrix-right{align-items:flex-start;width:100%;}
+  .matrix-bar{width:100%;}
+  .lib-header{flex-direction:column;}
+  .case-hero{padding:24px;}
+  .scenario-box{padding:20px;}
+  .choice-full{flex-direction:column;align-items:flex-start;gap:10px;}
+  .history-head{display:none;}
+  .history-row{grid-template-columns:1fr;gap:12px;padding:16px 20px;}
+  .hr-choice{width:auto;padding:6px 16px;border-radius:100px;display:inline-flex;}
+  .guide-banner{flex-direction:column;}
+  .guide-banner::after{display:none;}
+  .ai-analysis{padding:24px;}
+  .ai-analysis::before{display:none;}
 }
 </style>
 </head>
@@ -439,7 +465,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
     <div>
       <div class="hero-tag"><span class="pulse"></span>Vaka Odaklı Liderlik Platformu</div>
       <h1>Vaka Odaklı<br><em>Liderlik</em><br>Deneyimi</h1>
-      <p class="hero-sub">Gerçek iş senaryolarıyla karar verin, liderlik yaklaşımınızı keşfedin. 5 vakalık hızlı test ile seviyenizi öğrenin.</p>
+      <p class="hero-sub">Gerçek iş senaryolarıyla karar verin, liderlik yaklaşımınızı keşfedin. 10 vakalık hızlı test ile seviyenizi öğrenin.</p>
       <div class="hero-actions">
         <button class="btn-primary" onclick="showPage('test')" style="background:var(--amber);box-shadow:0 8px 24px rgba(184,114,30,.28);">Liderlik Seviyeni Teste Başla →</button>
         <button class="btn-ghost" onclick="showPage('library')">Vaka Kütüphanesi</button>
@@ -489,12 +515,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
     <div class="test-intro">
       <div class="test-intro-badge"><span class="pulse"></span>Hızlı Değerlendirme</div>
       <h1>Liderlik Seviyeni<br><em>Teste Başla</em></h1>
-      <p class="test-intro-sub">5 farklı yönetim senaryosunda kararlar ver — liderlik yaklaşımını ve güçlü yönlerini keşfet. Ortalama tamamlanma süresi 10–15 dakika.</p>
+      <p class="test-intro-sub">Rastgele seçilen 10 farklı yönetim senaryosunda kararlar ver — liderlik yaklaşımını ve güçlü yönlerini keşfet. Ortalama tamamlanma süresi 20–25 dakika.</p>
       <div class="test-meta-row">
-        <div class="test-meta-item"><div class="test-meta-icon">📋</div><span>5 Gerçekçi Senaryo</span></div>
-        <div class="test-meta-item"><div class="test-meta-icon">⏱️</div><span>~12 Dakika</span></div>
+        <div class="test-meta-item"><div class="test-meta-icon">📋</div><span>10 Rastgele Senaryo</span></div>
+        <div class="test-meta-item"><div class="test-meta-icon">⏱️</div><span>~25 Dakika</span></div>
         <div class="test-meta-item"><div class="test-meta-icon">📊</div><span>Kişisel Analiz Raporu</span></div>
-        <div class="test-meta-item"><div class="test-meta-icon">🎯</div><span>5 Yetkinlik Alanı</span></div>
+        <div class="test-meta-item"><div class="test-meta-icon">🎯</div><span>10 Yetkinlik Alanı</span></div>
       </div>
       <div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:var(--mist);text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px;">Test kapsamındaki yetkinlikler</div></div>
       <div class="test-cases-preview">
@@ -503,6 +529,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
         <div class="tcp-card"><div class="tcp-num">3</div><div><div class="tcp-comp">🗣️ Zor Geri Bildirim</div><div class="tcp-desc">Davranış odaklı geri bildirim</div></div></div>
         <div class="tcp-card"><div class="tcp-num">4</div><div><div class="tcp-comp">⚔️ Çatışma Yönetimi</div><div class="tcp-desc">Ekip içi gerilim senaryosu</div></div></div>
         <div class="tcp-card"><div class="tcp-num">5</div><div><div class="tcp-comp">⏱️ Zaman Yönetimi</div><div class="tcp-desc">Önceliklendirme ve planlama</div></div></div>
+        <div class="tcp-card"><div class="tcp-num">6</div><div><div class="tcp-comp">🤝 İş Birliği</div><div class="tcp-desc">Departmanlar arası uyum</div></div></div>
+        <div class="tcp-card"><div class="tcp-num">7</div><div><div class="tcp-comp">🔍 Problem Çözme</div><div class="tcp-desc">Kök neden analizi</div></div></div>
+        <div class="tcp-card"><div class="tcp-num">8</div><div><div class="tcp-comp">📈 Karar Verme</div><div class="tcp-desc">Eksik veriyle karar alma</div></div></div>
+        <div class="tcp-card"><div class="tcp-num">9</div><div><div class="tcp-comp">🚀 Yönlendirme</div><div class="tcp-desc">Değişim sürecinde liderlik</div></div></div>
+        <div class="tcp-card"><div class="tcp-num">10</div><div><div class="tcp-comp">⚡ Eskalasyon</div><div class="tcp-desc">Zamanında risk bildirimi</div></div></div>
       </div>
       <button class="test-start-btn" onclick="startTest()">Teste Başla →</button>
       <div style="margin-top:14px;"><button class="btn-ghost" onclick="showPage('library')" style="font-size:13px;">Tüm vakalar için Kütüphane'ye git →</button></div>
@@ -690,10 +721,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
     <div class="test-progress-bar" id="testProgressBar">
       <div class="tpb-row">
         <span class="tpb-label">⚡ Liderlik Seviye Testi</span>
-        <span class="tpb-count" id="tpbCount">Vaka 1 / 5</span>
+        <span class="tpb-count" id="tpbCount">Vaka 1 / 10</span>
       </div>
       <div class="tpb-dots" id="tpbDots">
         <div class="tpb-dot active"></div>
+        <div class="tpb-dot"></div>
+        <div class="tpb-dot"></div>
+        <div class="tpb-dot"></div>
+        <div class="tpb-dot"></div>
+        <div class="tpb-dot"></div>
         <div class="tpb-dot"></div>
         <div class="tpb-dot"></div>
         <div class="tpb-dot"></div>
@@ -736,10 +772,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
     <div class="result-hero">
       <div class="result-badge">✦ Test Tamamlandı</div>
       <div class="result-level" id="resultLevelTitle">Gelişen Lider</div>
-      <div class="result-level-sub" id="resultLevelSub">5 vakadan güçlü kararlar aldınız. Aşağıda detaylı analizinizi görebilirsiniz.</div>
+      <div class="result-level-sub" id="resultLevelSub">10 vakadan güçlü kararlar aldınız. Aşağıda detaylı analizinizi görebilirsiniz.</div>
       <div class="result-score-row">
         <div class="result-score-circles" id="resultScoreCircles"></div>
-        <div class="result-score-text" id="resultScoreText">5 vakadan 0 güçlü seçim</div>
+        <div class="result-score-text" id="resultScoreText">10 vakadan 0 güçlü seçim</div>
       </div>
     </div>
 
@@ -960,7 +996,7 @@ let currentCaseData = null;
 
 // Test mode state
 let testMode = false;
-const TEST_CASES = ['listening1','delegation3','feedback1','conflict2','time2'];
+let currentTestCases = [];
 let testStep = 0;  // 0-based index
 let testResults = []; // {caseId, caseTitle, comp, choice, feedbackTitle, isEffective}
 
@@ -988,11 +1024,36 @@ function startTest() {
   testMode = true;
   testStep = 0;
   testResults = [];
+  
+  // 10 farklı yetkinlik alanından 1'er adet rastgele vaka seçimi
+  const targetComps = [
+    'Etkin Dinleme', 'Delegasyon', 'Zor Geri Bildirim', 'Çatışma Yönetimi', 
+    'Zaman Yönetimi', 'İş Birliği', 'Problem Çözme', 'Karar Verme', 
+    'Yönlendirme', 'Eskalasyon Yönetimi'
+  ];
+  
+  const casesByComp = {};
+  Object.entries(cases).forEach(([id, data]) => {
+    if (!casesByComp[data.competency]) casesByComp[data.competency] = [];
+    casesByComp[data.competency].push(id);
+  });
+  
+  currentTestCases = targetComps.map(comp => {
+    const list = casesByComp[comp] || Object.keys(cases);
+    return list[Math.floor(Math.random() * list.length)];
+  });
+  
+  // Seçilen 10 vakayı kendi içinde karıştır (shuffle)
+  for (let i = currentTestCases.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [currentTestCases[i], currentTestCases[j]] = [currentTestCases[j], currentTestCases[i]];
+  }
+
   loadTestCase();
 }
 
 function loadTestCase() {
-  const caseId = TEST_CASES[testStep];
+  const caseId = currentTestCases[testStep];
   // Update breadcrumb
   const bc = document.getElementById('caseBreadcrumb');
   bc.onclick = () => { if(confirm('Testi bırakmak istediğinizden emin misiniz?')) { testMode=false; showPage('test'); }};
@@ -1003,7 +1064,7 @@ function loadTestCase() {
 function updateTestProgress() {
   const bar = document.getElementById('testProgressBar');
   bar.classList.add('show');
-  document.getElementById('tpbCount').textContent = `Vaka ${testStep + 1} / 5`;
+  document.getElementById('tpbCount').textContent = `Vaka ${testStep + 1} / 10`;
   const dots = document.getElementById('tpbDots').children;
   for (let i = 0; i < dots.length; i++) {
     dots[i].classList.remove('done','active');
@@ -1018,25 +1079,25 @@ function showTestResult() {
 
   // Level logic
   let levelTitle, levelEmoji, levelSub;
-  if (strong >= 4) {
+  if (strong >= 8) {
     levelEmoji = '🏆'; levelTitle = 'İleri Seviye Lider';
-    levelSub = `5 vakadan ${strong} tanesinde güçlü yaklaşımı seçtiniz. Liderlik sezgileriniz oldukça gelişmiş.`;
-  } else if (strong >= 2) {
+    levelSub = `10 vakadan ${strong} tanesinde güçlü yaklaşımı seçtiniz. Liderlik sezgileriniz oldukça gelişmiş.`;
+  } else if (strong >= 4) {
     levelEmoji = '🌿'; levelTitle = 'Gelişen Lider';
-    levelSub = `5 vakadan ${strong} tanesinde güçlü yaklaşımı seçtiniz. Birkaç alanda odaklanarak hızla ilerleyebilirsiniz.`;
+    levelSub = `10 vakadan ${strong} tanesinde güçlü yaklaşımı seçtiniz. Birkaç alanda odaklanarak hızla ilerleyebilirsiniz.`;
   } else {
     levelEmoji = '🌱'; levelTitle = 'Başlangıç Seviyesi';
-    levelSub = `5 vakadan ${strong} tanesinde güçlü yaklaşımı seçtiniz. Bu bir başlangıç — her vaka sizi geliştiriyor.`;
+    levelSub = `10 vakadan ${strong} tanesinde güçlü yaklaşımı seçtiniz. Bu bir başlangıç — her vaka sizi geliştiriyor.`;
   }
 
   document.getElementById('resultLevelTitle').textContent = levelEmoji + ' ' + levelTitle;
   document.getElementById('resultLevelSub').textContent = levelSub;
 
   // Score circles
-  const circles = Array.from({length:5},(_,i) =>
+  const circles = Array.from({length:10},(_,i) =>
     `<div class="rsc ${i < strong ? 'filled' : ''}"></div>`).join('');
   document.getElementById('resultScoreCircles').innerHTML = circles;
-  document.getElementById('resultScoreText').textContent = `5 vakadan ${strong} güçlü seçim`;
+  document.getElementById('resultScoreText').textContent = `10 vakadan ${strong} güçlü seçim`;
 
   // Summary cards
   const strongComps = testResults.filter(r=>r.isEffective).map(r=>r.comp);
@@ -1747,7 +1808,7 @@ function renderFeedback(fb) {
   // ── Test mode: record result + update next button ──
   if (testMode) {
     testResults.push({
-      caseId: TEST_CASES[testStep],
+      caseId: currentTestCases[testStep],
       caseTitle: currentCaseData?.title || 'Vaka',
       comp,
       choice: selectedChoice,
@@ -1759,12 +1820,12 @@ function renderFeedback(fb) {
     const dots = document.getElementById('tpbDots').children;
     if (dots[testStep]) { dots[testStep].classList.remove('active'); dots[testStep].classList.add('done'); }
 
-    const isLast = testStep >= TEST_CASES.length - 1;
+    const isLast = testStep >= currentTestCases.length - 1;
     document.getElementById('nextActions').innerHTML = isLast
       ? `<button class="btn-outline" onclick="testMode=false;showPage('test')">← Testi Bırak</button>
          <button class="btn-primary" style="background:var(--amber)" onclick="showTestResult()">Sonuçları Gör →</button>`
       : `<button class="btn-outline" onclick="testMode=false;showPage('test')">← Testi Bırak</button>
-         <button class="btn-primary" style="background:var(--amber)" onclick="testStep++;loadTestCase()">Sonraki Vaka → <span style="opacity:.65;font-size:12px;">${testStep+2}/5</span></button>`;
+         <button class="btn-primary" style="background:var(--amber)" onclick="testStep++;loadTestCase()">Sonraki Vaka → <span style="opacity:.65;font-size:12px;">${testStep+2}/10</span></button>`;
   } else {
     document.getElementById('nextActions').innerHTML =
       `<button class="btn-outline" onclick="showPage('library')">← Kütüphaneye Dön</button>
