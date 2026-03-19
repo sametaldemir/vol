@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOL — Vaka Odaklı Liderlik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111210;--paper:#f6f3ee;--cream:#ede9e0;--sage:#3d6142;--sage-mid:#527557;--sage-pale:#e6efe6;--amber:#b8721e;--amber-pale:#faf2e3;--rust:#8c3a20;--slate:#485060;--mist:#8a95a3;--border:#dbd5ca;--white:#ffffff;--r:12px;--rl:20px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(246,243,238,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;}
+.nav-logo-mark{width:36px;height:36px;flex-shrink:0;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-title{font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.3px;}
+.nav-logo-sub{font-size:9px;font-weight:600;color:var(--mist);letter-spacing:1.4px;text-transform:uppercase;margin-top:1px;}
+.nav-logo span{color:var(--amber);}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--slate);font-size:14px;font-weight:500;transition:color .2s;cursor:pointer;}
+.nav-links a:hover{color:var(--ink);}
+.page{display:none;min-height:100vh;padding-top:72px;}
+.page.active{display:block;animation:fadeUp .35s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.section{max-width:1100px;margin:0 auto;padding:64px 48px;}
+.btn-primary{background:var(--ink);color:var(--paper);padding:12px 26px;border-radius:100px;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-primary:hover{background:var(--sage);transform:translateY(-2px);box-shadow:0 8px 24px rgba(61,97,66,.28);}
+.btn-outline{padding:11px 22px;border-radius:100px;border:1.5px solid var(--border);background:var(--white);font-size:13px;font-weight:600;color:var(--slate);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-outline:hover{border-color:var(--ink);color:var(--ink);}
+
+/* HOME */
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px;max-width:1100px;margin:0 auto;padding:72px 48px 56px;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--sage-pale);color:var(--sage);padding:5px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:22px;}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--sage);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(40px,4.5vw,62px);line-height:1.08;letter-spacing:-1.5px;margin-bottom:20px;}
+.hero h1 em{font-style:italic;color:var(--sage);}
+.hero-sub{color:var(--slate);font-size:16px;line-height:1.75;margin-bottom:36px;max-width:440px;}
+.hero-actions{display:flex;gap:14px;align-items:center;}
+.btn-ghost{color:var(--slate);font-size:14px;font-weight:500;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;transition:color .2s;font-family:'DM Sans',sans-serif;}
+.btn-ghost:hover{color:var(--sage);}
+.hero-visual{position:relative;}
+.case-preview-card{background:var(--white);border-radius:var(--rl);border:1px solid var(--border);padding:28px;box-shadow:0 20px 60px rgba(17,18,16,.08);}
+.cpbadge{display:inline-flex;align-items:center;gap:5px;background:var(--sage-pale);color:var(--sage);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.case-preview-card h3{font-family:'Fraunces',serif;font-size:17px;margin-bottom:10px;line-height:1.3;}
+.case-preview-card p{color:var(--slate);font-size:13px;line-height:1.6;margin-bottom:18px;}
+.choice-preview{display:flex;flex-direction:column;gap:7px;}
+.choice-item{display:flex;align-items:flex-start;gap:9px;padding:9px 13px;border-radius:9px;border:1.5px solid var(--border);font-size:12px;color:var(--slate);}
+.choice-item.sel{border-color:var(--sage);background:var(--sage-pale);color:var(--ink);font-weight:500;}
+.choice-item .cl{width:18px;height:18px;border-radius:50%;background:var(--cream);color:var(--slate);font-size:10px;font-weight:700;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.choice-item.sel .cl{background:var(--sage);color:white;}
+.ftag{position:absolute;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:500;color:var(--slate);box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.ftag1{top:-16px;right:-16px;}
+.ftag2{bottom:-16px;left:-16px;}
+.fdot{width:7px;height:7px;border-radius:50%;}
+.dg{background:#4CAF50;}.da{background:var(--amber);}
+.stats-strip{background:var(--ink);display:flex;justify-content:center;gap:80px;padding:32px 48px;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Fraunces',serif;font-size:38px;color:white;display:block;line-height:1;}
+.stat-label{font-size:13px;color:rgba(255,255,255,.45);margin-top:4px;}
+.section-header{text-align:center;margin-bottom:48px;}
+.section-header h2{font-family:'Fraunces',serif;font-size:clamp(28px,3vw,42px);letter-spacing:-.5px;margin-bottom:10px;}
+.section-header h2 em{font-style:italic;color:var(--sage);}
+.section-header p{color:var(--slate);font-size:16px;max-width:500px;margin:0 auto;}
+.comp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+.comp-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px 16px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.comp-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--sage);transform:scaleX(0);transition:transform .3s;}
+.comp-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.07);}
+.comp-card:hover::after{transform:scaleX(1);}
+.comp-icon{font-size:26px;margin-bottom:8px;}
+.comp-name{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px;}
+.comp-count{font-size:11px;color:var(--mist);}
+
+/* LIBRARY */
+.lib-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap;}
+.lib-title h1{font-family:'Fraunces',serif;font-size:38px;letter-spacing:-.5px;margin-bottom:8px;}
+.lib-title p{color:var(--slate);font-size:15px;}
+.generate-btn{display:flex;align-items:center;gap:10px;background:var(--ink);color:white;padding:13px 22px;border-radius:var(--r);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;transition:all .2s;white-space:nowrap;}
+.generate-btn:hover{background:var(--sage);transform:translateY(-2px);}
+.ai-icon{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+
+/* Filters */
+.case-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.filter-btn{padding:7px 16px;border-radius:100px;border:1.5px solid var(--border);background:var(--white);font-size:13px;font-weight:500;color:var(--slate);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.filter-btn.active,.filter-btn:hover{border-color:var(--sage);background:var(--sage);color:white;}
+
+/* Case Grid */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.case-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:26px;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;}
+.case-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08);border-color:var(--sage);}
+.case-card.ai-card{border-color:rgba(61,97,66,.25);background:linear-gradient(145deg,var(--white),var(--sage-pale));}
+.comp-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:100px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:13px;width:fit-content;}
+.badge-listening{background:#e3f0f7;color:#1a6b8a;}
+.badge-delegation{background:#e6efe6;color:#3d6142;}
+.badge-time{background:#faf2e3;color:#b8721e;}
+.badge-conflict{background:#fce8e4;color:#8c3a20;}
+.badge-coaching{background:#e9eaf8;color:#3949ab;}
+.badge-escalation{background:#fce4ec;color:#b71c1c;}
+.badge-feedback{background:#fce8f0;color:#a02060;}
+.badge-ai{background:linear-gradient(135deg,var(--sage-pale),#e3f0f7);color:var(--sage);}
+.ai-label{display:inline-flex;align-items:center;gap:4px;background:rgba(61,97,66,.12);color:var(--sage);padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-left:5px;}
+.case-card h3{font-family:'Fraunces',serif;font-size:17px;margin-bottom:9px;line-height:1.3;flex:1;}
+.case-card p{color:var(--slate);font-size:13px;line-height:1.6;margin-bottom:16px;}
+.case-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mist);margin-bottom:13px;}
+.difficulty{display:flex;gap:3px;}
+.df{color:var(--sage);}.de{color:var(--border);}
+.start-btn{width:100%;padding:11px;border-radius:10px;background:var(--sage-pale);color:var(--sage);border:none;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.start-btn:hover{background:var(--sage);color:white;}
+
+/* CASE PAGE */
+.case-layout{max-width:820px;margin:0 auto;padding:40px 48px 80px;}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mist);margin-bottom:28px;cursor:pointer;}
+.breadcrumb:hover span{color:var(--ink);}
+.case-hero{background:var(--ink);color:white;border-radius:var(--rl);padding:40px;margin-bottom:28px;position:relative;overflow:hidden;}
+.case-hero::before{content:'"';font-family:'Fraunces',serif;font-size:220px;color:rgba(255,255,255,.03);position:absolute;top:-40px;right:10px;line-height:1;pointer-events:none;}
+.case-hero .cbadge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:16px;}
+.case-hero h2{font-family:'Fraunces',serif;font-size:26px;line-height:1.2;margin-bottom:12px;}
+.case-hero p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65;}
+.scenario-box{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:32px;margin-bottom:24px;}
+.slabel{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--mist);margin-bottom:14px;}
+.stext{font-size:15px;line-height:1.85;color:var(--ink);border-left:3px solid var(--sage);padding-left:20px;}
+.q-label{font-family:'Fraunces',serif;font-size:21px;margin-bottom:18px;line-height:1.3;}
+.choices-stack{display:flex;flex-direction:column;gap:11px;margin-bottom:24px;}
+.choice-full{display:flex;gap:15px;align-items:flex-start;padding:16px 18px;border-radius:var(--r);border:1.5px solid var(--border);background:var(--white);cursor:pointer;transition:all .2s;}
+.choice-full:hover{border-color:var(--sage);background:var(--sage-pale);}
+.choice-full.selected{border-color:var(--sage);background:var(--sage-pale);}
+.choice-full .lt{width:26px;height:26px;border-radius:50%;background:var(--cream);color:var(--slate);font-size:11px;font-weight:700;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.choice-full.selected .lt{background:var(--sage);color:white;}
+.choice-full .ct{font-size:14px;color:var(--ink);line-height:1.55;}
+.submit-btn{width:100%;padding:15px;border-radius:100px;background:var(--ink);color:white;border:none;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.submit-btn:hover{background:var(--sage);transform:translateY(-2px);}
+.submit-btn:disabled{background:var(--border);color:var(--mist);cursor:not-allowed;transform:none;}
+.ai-thinking{display:none;margin-top:24px;background:var(--sage-pale);border-radius:var(--r);padding:22px;align-items:center;gap:16px;}
+.ai-thinking.show{display:flex;}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage);margin:0 2px;animation:bounce .9s infinite;}
+.dots span:nth-child(2){animation-delay:.15s;}
+.dots span:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+.ai-thinking p{font-size:13px;color:var(--sage);font-weight:500;}
+
+/* FEEDBACK */
+.feedback-section{display:none;}
+.feedback-section.visible{display:block;animation:fadeUp .4s ease both;}
+.fb-header{background:linear-gradient(135deg,var(--sage),#2e4a32);border-radius:var(--rl);padding:30px 34px;color:white;margin-bottom:18px;}
+.fb-header h3{font-family:'Fraunces',serif;font-size:22px;margin-bottom:7px;}
+.fb-header p{font-size:13px;opacity:.75;line-height:1.6;}
+.fb-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.fb-tag{background:rgba(255,255,255,.15);color:white;padding:4px 13px;border-radius:100px;font-size:12px;font-weight:600;}
+.fb-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+.fb-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px;}
+.fb-card .fbi{font-size:22px;margin-bottom:10px;}
+.fb-card h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.fb-card h4.warning{color:var(--rust);}
+.fb-card h4.insight{color:var(--sage);}
+.fb-card h4.action{color:var(--amber);}
+.fb-card h4.impact{color:#3949ab;}
+.fb-card p{font-size:13px;color:var(--slate);line-height:1.65;}
+.learning-note{background:var(--amber-pale);border:1px solid #edd9a5;border-radius:var(--r);padding:22px;margin-bottom:20px;display:flex;gap:14px;align-items:flex-start;}
+.learning-note .ni{font-size:20px;flex-shrink:0;}
+.learning-note h4{font-size:11px;font-weight:700;color:var(--amber);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.learning-note p{font-size:13px;color:var(--slate);line-height:1.6;}
+.next-actions{display:flex;gap:12px;justify-content:flex-end;}
+
+/* Onboarding Guide Banner */
+.guide-banner{background:linear-gradient(135deg,#1a2e1d,#2e4a32);border-radius:var(--rl);padding:28px 32px;margin-bottom:28px;display:flex;align-items:flex-start;gap:20px;position:relative;overflow:hidden;}
+.guide-banner::after{content:'';position:absolute;right:-20px;top:-20px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.03);}
+.guide-banner-icon{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.guide-banner-body{flex:1;}
+.guide-banner-body h4{font-family:'Fraunces',serif;font-size:17px;color:white;margin-bottom:7px;}
+.guide-banner-body p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:14px;}
+.guide-banner-steps{display:flex;gap:10px;flex-wrap:wrap;}
+.guide-step{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:5px 13px;}
+.guide-step-num{width:18px;height:18px;border-radius:50%;background:var(--sage);color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.guide-step span{font-size:12px;color:rgba(255,255,255,.75);font-weight:500;}
+.guide-banner-cta{background:var(--sage);color:white;border:none;padding:10px 20px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap;flex-shrink:0;margin-top:4px;}
+.guide-banner-cta:hover{background:var(--sage-mid);}
+
+/* Dashboard */
+.dash-layout{max-width:1100px;margin:0 auto;padding:40px 48px 80px;}
+.dash-greeting{margin-bottom:36px;}
+.dash-greeting h1{font-family:'Fraunces',serif;font-size:32px;margin-bottom:6px;}
+.dash-greeting p{color:var(--slate);font-size:15px;}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.metric-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px;}
+.m-label{font-size:11px;color:var(--mist);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.m-value{font-family:'Fraunces',serif;font-size:36px;color:var(--ink);line-height:1;margin-bottom:6px;}
+.m-badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;}
+.badge-up{background:var(--sage-pale);color:var(--sage);}
+.level-card{background:var(--ink);color:white;border-radius:var(--r);padding:22px;}
+.level-card .m-label{color:rgba(255,255,255,.45);}
+.level-card .m-value{color:white;}
+.level-name{font-size:13px;font-weight:600;color:var(--amber);margin-bottom:12px;}
+.lbar-bg{height:6px;background:rgba(255,255,255,.12);border-radius:100px;overflow:hidden;}
+.lbar-fill{height:100%;background:var(--amber);border-radius:100px;transition:width .8s ease;}
+.lbar-label{font-size:11px;color:rgba(255,255,255,.35);margin-top:6px;}
+.dash-two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;}
+.chart-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:26px;}
+.chart-card h3{font-size:15px;font-weight:600;margin-bottom:22px;}
+.comp-bars{display:flex;flex-direction:column;gap:13px;}
+.cbar-item{}
+.cbar-header{display:flex;justify-content:space-between;margin-bottom:5px;}
+.cbar-name{font-size:12px;font-weight:600;color:var(--ink);}
+.cbar-score{font-size:12px;color:var(--mist);}
+.cbar-track{height:7px;background:var(--cream);border-radius:100px;overflow:hidden;}
+.cbar-fill{height:100%;border-radius:100px;transition:width .8s ease;}
+.fill-s{background:var(--sage);}
+.fill-m{background:var(--amber);}
+.fill-l{background:var(--rust);}
+.dev-tip{margin-top:22px;padding:14px 16px;background:var(--sage-pale);border-radius:10px;}
+.dev-tip .dt-label{font-size:11px;font-weight:700;color:var(--sage);margin-bottom:5px;text-transform:uppercase;}
+.dev-tip p{font-size:13px;color:var(--slate);line-height:1.6;}
+.recent-item{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--cream);}
+.recent-item:last-child{border-bottom:none;}
+.ri-info{display:flex;align-items:center;gap:10px;}
+.ri-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.ri-title{font-size:13px;font-weight:500;}
+.ri-comp{font-size:11px;color:var(--mist);margin-top:1px;}
+.ri-score{font-size:13px;font-weight:700;}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.badge-item{background:var(--cream);border-radius:var(--r);padding:12px;text-align:center;min-width:76px;}
+.bi-icon{font-size:24px;display:block;margin-bottom:5px;}
+.bi-name{font-size:10px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.3px;}
+.badge-item.unlocked{background:var(--sage-pale);}
+.badge-item.unlocked .bi-name{color:var(--sage);}
+.badge-item.locked{opacity:.35;}
+
+/* Progress */
+.prog-bar{height:3px;background:var(--border);position:fixed;top:72px;left:0;right:0;z-index:199;}
+.prog-fill{height:100%;background:var(--sage);transition:width .5s ease;}
+
+/* REPORT PAGE */
+.report-layout{max-width:900px;margin:0 auto;padding:48px 48px 96px;}
+.report-locked{text-align:center;padding:80px 24px;}
+.report-locked .lock-icon{font-size:48px;margin-bottom:16px;}
+.report-locked h2{font-family:'Fraunces',serif;font-size:28px;margin-bottom:10px;}
+.report-locked p{color:var(--slate);font-size:15px;margin-bottom:28px;}
+.report-header{margin-bottom:40px;}
+.report-header h1{font-family:'Fraunces',serif;font-size:38px;letter-spacing:-.5px;margin-bottom:8px;}
+.report-header p{color:var(--slate);font-size:15px;}
+.report-meta{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;}
+.r-meta-chip{display:flex;align-items:center;gap:7px;padding:7px 14px;background:var(--white);border:1px solid var(--border);border-radius:100px;font-size:12px;font-weight:600;color:var(--slate);}
+.r-meta-chip span{color:var(--sage);font-weight:700;}
+
+/* Report summary cards */
+.report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px;}
+.rs-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px;text-align:center;}
+.rs-card.highlight{background:var(--ink);border-color:var(--ink);}
+.rs-num{font-family:'Fraunces',serif;font-size:38px;line-height:1;margin-bottom:5px;}
+.rs-card.highlight .rs-num{color:white;}
+.rs-card.highlight .rs-label{color:rgba(255,255,255,.5);}
+.rs-label{font-size:11px;color:var(--mist);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.rs-sub{font-size:11px;color:var(--mist);margin-top:4px;}
+.rs-card.highlight .rs-sub{color:rgba(255,255,255,.35);}
+
+/* Competency matrix */
+.comp-matrix{margin-bottom:40px;}
+.section-title{font-family:'Fraunces',serif;font-size:22px;margin-bottom:20px;letter-spacing:-.3px;}
+.matrix-grid{display:flex;flex-direction:column;gap:14px;}
+.matrix-row{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;display:flex;align-items:center;gap:20px;}
+.matrix-row.strength{border-left:4px solid var(--sage);}
+.matrix-row.develop{border-left:4px solid var(--amber);}
+.matrix-row.low{border-left:4px solid var(--rust);}
+.matrix-icon{font-size:24px;flex-shrink:0;}
+.matrix-info{flex:1;}
+.matrix-name{font-size:14px;font-weight:700;margin-bottom:3px;}
+.matrix-detail{font-size:12px;color:var(--mist);}
+.matrix-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.matrix-score{font-family:'Fraunces',serif;font-size:26px;line-height:1;}
+.matrix-bar{width:120px;height:6px;background:var(--cream);border-radius:100px;overflow:hidden;}
+.matrix-bar-fill{height:100%;border-radius:100px;}
+.fill-strong{background:var(--sage);}
+.fill-medium{background:var(--amber);}
+.fill-low{background:var(--rust);}
+.matrix-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 9px;border-radius:100px;}
+.tag-strength{background:var(--sage-pale);color:var(--sage);}
+.tag-develop{background:var(--amber-pale);color:var(--amber);}
+.tag-low{background:#fce8e4;color:var(--rust);}
+
+/* Behavior patterns */
+.patterns-section{margin-bottom:40px;}
+.pattern-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:14px;}
+.pattern-card h4{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.pattern-card p{font-size:13px;color:var(--slate);line-height:1.7;}
+
+/* AI Analysis section */
+.ai-analysis{background:var(--ink);border-radius:var(--rl);padding:36px;margin-bottom:32px;color:white;position:relative;overflow:hidden;}
+.ai-analysis::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.03);}
+.ai-analysis-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(125,211,107,.15);color:#7dd36b;padding:5px 14px;border-radius:100px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:16px;}
+.ai-analysis h2{font-family:'Fraunces',serif;font-size:26px;margin-bottom:14px;line-height:1.2;}
+.ai-analysis-loading{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 0;}
+.ai-spin{width:40px;height:40px;border:2.5px solid rgba(255,255,255,.1);border-top-color:#7dd36b;border-radius:50%;animation:spin .8s linear infinite;}
+.ai-analysis-content{display:none;}
+.ai-analysis-content.show{display:block;}
+.ai-section{margin-bottom:24px;}
+.ai-section:last-child{margin-bottom:0;}
+.ai-section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.4);margin-bottom:8px;}
+.ai-section-text{font-size:14px;color:rgba(255,255,255,.85);line-height:1.75;}
+.ai-strengths{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.ai-strength-tag{background:rgba(125,211,107,.15);color:#7dd36b;padding:5px 13px;border-radius:100px;font-size:12px;font-weight:600;}
+.ai-focus-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.ai-focus-tag{background:rgba(255,200,100,.12);color:#ffc864;padding:5px 13px;border-radius:100px;font-size:12px;font-weight:600;}
+.ai-rec-list{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.ai-rec-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border-radius:10px;padding:14px;}
+.ai-rec-num{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ai-rec-text{font-size:13px;color:rgba(255,255,255,.8);line-height:1.6;}
+
+/* Case history */
+.history-section{margin-bottom:40px;}
+.history-table{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.history-head{display:grid;grid-template-columns:1fr auto auto;gap:16px;padding:12px 20px;background:var(--cream);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mist);}
+.history-row{display:grid;grid-template-columns:1fr auto auto;gap:16px;padding:14px 20px;border-top:1px solid var(--border);align-items:center;}
+.history-row:first-of-type{border-top:none;}
+.hr-title{font-size:13px;font-weight:500;}
+.hr-comp{font-size:11px;color:var(--mist);margin-top:2px;}
+.hr-choice{font-size:12px;font-weight:700;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sage-pale);color:var(--sage);}
+.hr-date{font-size:11px;color:var(--mist);}
+
+.report-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px;}
+.report-gen-btn{display:flex;align-items:center;gap:8px;background:var(--sage);color:white;padding:13px 24px;border-radius:100px;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.report-gen-btn:hover{background:var(--sage-mid);transform:translateY(-1px);}
+.report-gen-btn:disabled{background:var(--mist);cursor:not-allowed;transform:none;}
+
+/* ═══ TEST PAGE ═══ */
+.test-layout{max-width:820px;margin:0 auto;padding:52px 48px 80px;}
+.test-intro-badge{display:inline-flex;align-items:center;gap:8px;background:var(--amber-pale);color:var(--amber);border:1px solid #edd9a5;padding:6px 16px;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:22px;}
+.test-intro-badge .pulse{background:var(--amber);}
+.test-intro h1{font-family:'Fraunces',serif;font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-1px;margin-bottom:16px;}
+.test-intro h1 em{font-style:italic;color:var(--amber);}
+.test-intro-sub{color:var(--slate);font-size:16px;line-height:1.75;max-width:560px;margin-bottom:36px;}
+.test-meta-row{display:flex;gap:28px;margin-bottom:40px;flex-wrap:wrap;}
+.test-meta-item{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--slate);font-weight:500;}
+.test-meta-icon{width:36px;height:36px;border-radius:10px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.test-cases-preview{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:36px;}
+.tcp-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;gap:12px;}
+.tcp-num{width:28px;height:28px;border-radius:50%;background:var(--ink);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tcp-comp{font-size:13px;font-weight:600;color:var(--ink);}
+.tcp-desc{font-size:11px;color:var(--mist);margin-top:2px;}
+.test-start-btn{background:var(--amber);color:white;padding:16px 36px;border-radius:100px;font-size:16px;font-weight:700;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;box-shadow:0 8px 24px rgba(184,114,30,.3);}
+.test-start-btn:hover{background:#a0621a;transform:translateY(-2px);box-shadow:0 12px 30px rgba(184,114,30,.4);}
+
+/* Test mode — in-case progress */
+.test-progress-bar{background:var(--amber-pale);border:1px solid #edd9a5;border-radius:var(--r);padding:14px 20px;margin-bottom:24px;display:none;}
+.test-progress-bar.show{display:block;}
+.tpb-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.tpb-label{font-size:12px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.5px;}
+.tpb-count{font-size:13px;font-weight:600;color:var(--ink);}
+.tpb-dots{display:flex;gap:6px;}
+.tpb-dot{width:28px;height:6px;border-radius:100px;background:var(--border);transition:background .3s;}
+.tpb-dot.done{background:var(--amber);}
+.tpb-dot.active{background:var(--amber);opacity:.5;}
+
+/* ═══ TEST RESULT PAGE ═══ */
+.result-layout{max-width:820px;margin:0 auto;padding:48px 48px 96px;}
+.result-hero{background:linear-gradient(135deg,#2a1a06,#4a2e0a);border-radius:var(--rl);padding:40px;color:white;margin-bottom:24px;position:relative;overflow:hidden;}
+.result-hero::before{content:'★';font-family:'Fraunces',serif;font-size:260px;color:rgba(255,255,255,.03);position:absolute;top:-60px;right:-10px;line-height:1;pointer-events:none;}
+.result-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);padding:5px 14px;border-radius:100px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:16px;}
+.result-level{font-family:'Fraunces',serif;font-size:36px;margin-bottom:8px;}
+.result-level-sub{font-size:14px;opacity:.65;margin-bottom:20px;line-height:1.6;}
+.result-score-row{display:flex;align-items:center;gap:16px;}
+.result-score-circles{display:flex;gap:6px;}
+.rsc{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);}
+.rsc.filled{background:var(--amber);}
+.result-score-text{font-size:14px;opacity:.7;}
+
+.result-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+.result-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px;}
+.result-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.result-card h4.strong{color:var(--sage);}
+.result-card h4.develop{color:var(--amber);}
+
+.result-case-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.rcl-item{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;gap:14px;}
+.rcl-num{width:26px;height:26px;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rcl-num.strong{background:var(--sage-pale);color:var(--sage);}
+.rcl-num.develop{background:var(--amber-pale);color:var(--amber);}
+.rcl-body{flex:1;}
+.rcl-title{font-size:13px;font-weight:600;color:var(--ink);}
+.rcl-comp{font-size:11px;color:var(--mist);margin-top:2px;}
+.rcl-tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;}
+.rcl-tag.strong{background:var(--sage-pale);color:var(--sage);}
+.rcl-tag.develop{background:var(--amber-pale);color:var(--amber);}
+
+.result-cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+.result-cta-primary{background:var(--ink);color:white;padding:14px 28px;border-radius:100px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.result-cta-primary:hover{background:var(--amber);}
+.result-cta-secondary{padding:13px 24px;border-radius:100px;border:1.5px solid var(--border);background:var(--white);font-size:14px;font-weight:600;color:var(--slate);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.result-cta-secondary:hover{border-color:var(--ink);color:var(--ink);}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+  .comp-grid{grid-template-columns:repeat(2,1fr);}
+  .case-grid{grid-template-columns:1fr 1fr;}
+  .fb-cards{grid-template-columns:1fr;}
+  .dash-grid{grid-template-columns:1fr;}
+  .dash-two-col{grid-template-columns:1fr;}
+  nav,.hero,.section,.case-layout,.dash-layout{padding-left:24px;padding-right:24px;}
+  .stats-strip{gap:40px;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+<div class="prog-bar"><div class="prog-fill" id="progressBar" style="width:0%"></div></div>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg class="nav-logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Warm cream/amber background -->
+      <rect width="40" height="40" rx="11" fill="#faf2e3"/>
+      <!-- Amber border -->
+      <rect width="40" height="40" rx="11" fill="none" stroke="#e8a84a" stroke-width="1.5"/>
+      <!-- V — left leg, dark ink -->
+      <path d="M8 11 L15.5 27" stroke="#111210" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- V — right leg, amber -->
+      <path d="M15.5 27 L23 11" stroke="#b8721e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- O — bold amber circle -->
+      <circle cx="30" cy="19" r="5" stroke="#b8721e" stroke-width="2.5" fill="none"/>
+      <!-- L baseline — subtle amber line -->
+      <path d="M7 33 L33 33" stroke="#b8721e" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-title">V<span>O</span>L</span>
+      <span class="nav-logo-sub">Vaka Odaklı Liderlik</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Ana Sayfa</a></li>
+    <li><a onclick="showPage('test')" style="color:var(--amber);font-weight:600;">⚡ Seviye Testi</a></li>
+    <li><a onclick="showPage('library')">Vaka Kütüphanesi</a></li>
+    <li><a onclick="showPage('dashboard')">Liderlik Analizi</a></li>
+    <li><a onclick="showPage('report')" id="nav-report-link" style="display:none">📊 Raporum</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div>
+      <div class="hero-tag"><span class="pulse"></span>Vaka Odaklı Liderlik Platformu</div>
+      <h1>Vaka Odaklı<br><em>Liderlik</em><br>Deneyimi</h1>
+      <p class="hero-sub">Gerçek iş senaryolarıyla karar verin, liderlik yaklaşımınızı keşfedin. 5 vakalık hızlı test ile seviyenizi öğrenin.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('test')" style="background:var(--amber);box-shadow:0 8px 24px rgba(184,114,30,.28);">Liderlik Seviyeni Teste Başla →</button>
+        <button class="btn-ghost" onclick="showPage('library')">Vaka Kütüphanesi</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ftag ftag1"><span class="fdot dg"></span>Delegasyon yetkinliği +12%</div>
+      <div class="case-preview-card">
+        <div class="cpbadge">💬 Koçluk</div>
+        <h3>Düşük performanslı çalışanla ilk görüşme…</h3>
+        <p>Ahmet son 3 aydır hedeflerini kaçırıyor. Ne yaparsınız?</p>
+        <div class="choice-preview">
+          <div class="choice-item sel"><span class="cl">B</span>Performans değişimini gözlemledim, nedenini anlamak istiyorum</div>
+          <div class="choice-item"><span class="cl">A</span>Kabul edilemez olduğunu söylerim</div>
+          <div class="choice-item"><span class="cl">C</span>Sadece hedefleri hatırlatırım</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-item"><span class="stat-num">10</span><div class="stat-label">Liderlik Yetkinliği</div></div>
+    <div class="stat-item"><span class="stat-num">5</span><div class="stat-label">Hazır Senaryo</div></div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <h2>10 Yetkinlik Alanında <em>Gelişin</em></h2>
+    <p>Her vaka belirli bir liderlik yetkinliğini odağa alır.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">👂</div><div class="comp-name">Etkin Dinleme</div><div class="comp-count">3 vaka</div></div>
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">🎯</div><div class="comp-name">Delegasyon</div><div class="comp-count">3 vaka</div></div>
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">⏱️</div><div class="comp-name">Zaman Yönetimi</div><div class="comp-count">2 vaka</div></div>
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">🤝</div><div class="comp-name">İş Birliği</div><div class="comp-count">1 vaka</div></div>
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">🔍</div><div class="comp-name">Problem Çözme</div><div class="comp-count">1 vaka</div></div>
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">📈</div><div class="comp-name">Karar Verme</div><div class="comp-count">1 vaka</div></div>
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">🚀</div><div class="comp-name">Yönlendirme</div><div class="comp-count">1 vaka</div></div>
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">⚡</div><div class="comp-name">Eskalasyon</div><div class="comp-count">2 vaka</div></div>
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">💬</div><div class="comp-name">Koçluk</div><div class="comp-count">3 vaka</div></div>
+      <div class="comp-card" onclick="showPage('library')"><div class="comp-icon">🗣️</div><div class="comp-name">Zor Geri Bildirim</div><div class="comp-count">2 vaka</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TEST INTRO PAGE -->
+<div class="page" id="page-test">
+  <div class="test-layout">
+    <div class="test-intro">
+      <div class="test-intro-badge"><span class="pulse"></span>Hızlı Değerlendirme</div>
+      <h1>Liderlik Seviyeni<br><em>Teste Başla</em></h1>
+      <p class="test-intro-sub">5 farklı yönetim senaryosunda kararlar ver — liderlik yaklaşımını ve güçlü yönlerini keşfet. Ortalama tamamlanma süresi 10–15 dakika.</p>
+      <div class="test-meta-row">
+        <div class="test-meta-item"><div class="test-meta-icon">📋</div><span>5 Gerçekçi Senaryo</span></div>
+        <div class="test-meta-item"><div class="test-meta-icon">⏱️</div><span>~12 Dakika</span></div>
+        <div class="test-meta-item"><div class="test-meta-icon">📊</div><span>Kişisel Analiz Raporu</span></div>
+        <div class="test-meta-item"><div class="test-meta-icon">🎯</div><span>5 Yetkinlik Alanı</span></div>
+      </div>
+      <div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:var(--mist);text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px;">Test kapsamındaki yetkinlikler</div></div>
+      <div class="test-cases-preview">
+        <div class="tcp-card"><div class="tcp-num">1</div><div><div class="tcp-comp">👂 Etkin Dinleme</div><div class="tcp-desc">Performans görüşmesi senaryosu</div></div></div>
+        <div class="tcp-card"><div class="tcp-num">2</div><div><div class="tcp-comp">🎯 Delegasyon</div><div class="tcp-desc">Kritik görev devri senaryosu</div></div></div>
+        <div class="tcp-card"><div class="tcp-num">3</div><div><div class="tcp-comp">🗣️ Zor Geri Bildirim</div><div class="tcp-desc">Davranış odaklı geri bildirim</div></div></div>
+        <div class="tcp-card"><div class="tcp-num">4</div><div><div class="tcp-comp">⚔️ Çatışma Yönetimi</div><div class="tcp-desc">Ekip içi gerilim senaryosu</div></div></div>
+        <div class="tcp-card"><div class="tcp-num">5</div><div><div class="tcp-comp">⏱️ Zaman Yönetimi</div><div class="tcp-desc">Önceliklendirme ve planlama</div></div></div>
+      </div>
+      <button class="test-start-btn" onclick="startTest()">Teste Başla →</button>
+      <div style="margin-top:14px;"><button class="btn-ghost" onclick="showPage('library')" style="font-size:13px;">Tüm vakalar için Kütüphane'ye git →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRARY -->
+<div class="page" id="page-library">
+  <div class="section" style="padding-top:48px;">
+    <div class="lib-header">
+      <div class="lib-title">
+        <h1>Vaka Kütüphanesi</h1>
+        <p>Hazır vakalardan dilediğinizi seçerek başlayın.</p>
+      </div>
+    </div>
+
+    <div class="case-filters">
+      <button class="filter-btn active" onclick="filterCases(this,'all')">Tümü</button>
+      <button class="filter-btn" onclick="filterCases(this,'listening')">👂 Etkin Dinleme</button>
+      <button class="filter-btn" onclick="filterCases(this,'delegation')">🎯 Delegasyon</button>
+      <button class="filter-btn" onclick="filterCases(this,'time')">⏱️ Zaman Yönetimi</button>
+      <button class="filter-btn" onclick="filterCases(this,'conflict')">⚔️ Çatışma</button>
+      <button class="filter-btn" onclick="filterCases(this,'coaching')">💬 Koçluk</button>
+      <button class="filter-btn" onclick="filterCases(this,'feedback')">🗣️ Geri Bildirim</button>
+      <button class="filter-btn" onclick="filterCases(this,'escalation')">⚡ Eskalasyon</button>
+    </div>
+
+    <div class="case-grid" id="caseGrid">
+      <div class="case-card" data-cat="listening">
+        <div class="comp-badge badge-listening">👂 Etkin Dinleme</div>
+        <h3>Performans Düşüşünü Anlamak</h3>
+        <p>Ahmet son 3 aydır hedeflerinin %60'ını tamamlıyor. Bugün bire bir görüşmeniz var.</p>
+        <div class="case-meta"><span>⏱ 8 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('listening1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="delegation">
+        <div class="comp-badge badge-delegation">🎯 Delegasyon</div>
+        <h3>Kritik Raporu Kime Devredeceksiniz?</h3>
+        <p>Üst yönetime sunulacak önemli rapor için deneyimsiz ama güçlü bir çalışan adayınız var.</p>
+        <div class="case-meta"><span>⏱ 8 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('delegation3')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="feedback">
+        <div class="comp-badge badge-feedback">🗣️ Zor Geri Bildirim</div>
+        <h3>Toplantıda Sözü Kesen Çalışan</h3>
+        <p>Mehmet teknik olarak güçlü ama diğerlerinin fikirlerini kesiyor. Ekip rahatsız olmaya başladı.</p>
+        <div class="case-meta"><span>⏱ 9 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('feedback1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="conflict">
+        <div class="comp-badge badge-conflict">⚔️ Çatışma Yönetimi</div>
+        <h3>İki Çalışan Arasındaki Gerginlik</h3>
+        <p>Ekibinizde iki kişi birbirlerini eleştiriyor, iletişim kopuyor ve toplantılar verimsizleşiyor.</p>
+        <div class="case-meta"><span>⏱ 10 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="df">●</span></div></div>
+        <button class="start-btn" onclick="startCase('conflict2')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="time">
+        <div class="comp-badge badge-time">⏱️ Zaman Yönetimi</div>
+        <h3>Üç Proje, Sınırsız Acil Talepler</h3>
+        <p>Ekibiniz aynı anda üç projede çalışıyor, öncelik belirsizliği ve aşırı mesai var.</p>
+        <div class="case-meta"><span>⏱ 7 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('time2')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="collaboration">
+        <div class="comp-badge badge-collaboration">🤝 İş Birliği</div>
+        <h3>Güven İnşa Eden Liderlik</h3>
+        <p>Ekip toplantılarında bazı üyeler çok aktifken, Burak gibi deneyimli isimler sessiz kalıyor. Ne yaparsınız?</p>
+        <div class="case-meta"><span>⏱ 8 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('collaboration1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="decision">
+        <div class="comp-badge badge-decision">📈 Karar Verme</div>
+        <h3>Zor Kararlar ve Liderlik</h3>
+        <p>Önemli bir projede ciddi gecikme var. Ekip tükenme noktasında ama üst yönetim tarihi korumak istiyor.</p>
+        <div class="case-meta"><span>⏱ 10 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="df">●</span></div></div>
+        <button class="start-btn" onclick="startCase('decision1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="coaching">
+        <div class="comp-badge badge-coaching">💬 Koçluk</div>
+        <h3>Ekip Motivasyonu</h3>
+        <p>Büyük bir lansman başarıyla tamamlandı ancak ekibin enerji seviyesi ve motivasyonu belirgin şekilde düştü.</p>
+        <div class="case-meta"><span>⏱ 7 dk</span><div class="difficulty"><span class="df">●</span><span class="de">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('coaching1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="direction">
+        <div class="comp-badge badge-direction">🚀 Yönlendirme</div>
+        <h3>Değişim Sürecinde Liderlik</h3>
+        <p>Yeni bir yazılım sistemine geçiliyor. Bazı ekip üyeleri eski sistemin daha kolay olduğunu savunup direniyor.</p>
+        <div class="case-meta"><span>⏱ 9 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('direction1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="direction">
+        <div class="comp-badge badge-direction">🚀 Yönlendirme</div>
+        <h3>Liderin Rolü: Yön Vermek</h3>
+        <p>Ekip projede farklı yönlere savruluyor, toplantılar uzuyor ama ortak bir karar çıkmıyor.</p>
+        <div class="case-meta"><span>⏱ 8 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="df">●</span></div></div>
+        <button class="start-btn" onclick="startCase('direction2')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="time">
+        <div class="comp-badge badge-time">⏱️ Zaman Yönetimi</div>
+        <h3>Önceliklendirme</h3>
+        <p>Ekibiniz 4 farklı projede çalışıyor. Her şey acil görünüyor ve ekip stres altında. Ne yaparsınız?</p>
+        <div class="case-meta"><span>⏱ 8 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('time_new1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="collaboration">
+        <div class="comp-badge badge-collaboration">🤝 İş Birliği</div>
+        <h3>Departmanlar Arası İş Birliği</h3>
+        <p>Teknoloji, pazarlama ve operasyon ekipleri arasında gerginlik var. Hedefler çatışıyor.</p>
+        <div class="case-meta"><span>⏱ 9 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="df">●</span></div></div>
+        <button class="start-btn" onclick="startCase('collab_new1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="problem">
+        <div class="comp-badge badge-problem">🔍 Problem Çözme</div>
+        <h3>Belirti mi, Kök Neden mi?</h3>
+        <p>Müşteri şikayetleri artıyor. Üst yönetim çalışanları suçluyor ancak kök neden başka olabilir.</p>
+        <div class="case-meta"><span>⏱ 8 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('prob_new1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="decision">
+        <div class="comp-badge badge-decision">📈 Karar Verme</div>
+        <h3>Eksik Bilgiyle Karar Vermek</h3>
+        <p>Ürün lansmanı için eksik veriler var. Pazarlama beklemek istemiyor, kalite ekibi uyarıyor.</p>
+        <div class="case-meta"><span>⏱ 10 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="df">●</span></div></div>
+        <button class="start-btn" onclick="startCase('dec_new1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="direction">
+        <div class="comp-badge badge-direction">🚀 Yönlendirme</div>
+        <h3>Belirsizlikte Yön Vermek</h3>
+        <p>Yeni projede herkes farklı çözüm öneriyor. Toplantılar uzuyor ama net bir karar ve yön çıkmıyor.</p>
+        <div class="case-meta"><span>⏱ 8 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('dir_new1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="escalation">
+        <div class="comp-badge badge-escalation">⚡ Eskalasyon</div>
+        <h3>Geç Eskalasyon Riski</h3>
+        <p>Kritik bir teknik sorun var. Ekip çözebileceğini umuyor ama süre daralıyor ve yönetim habersiz.</p>
+        <div class="case-meta"><span>⏱ 7 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="df">●</span></div></div>
+        <button class="start-btn" onclick="startCase('esc_new1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="coaching">
+        <div class="comp-badge badge-coaching">💬 Koçluk</div>
+        <h3>Çözümü Vermek mi?</h3>
+        <p>Yeni çalışanınız projeyi nasıl planlayacağını soruyor. Onu geliştirmek için nasıl yönlendirirsiniz?</p>
+        <div class="case-meta"><span>⏱ 7 dk</span><div class="difficulty"><span class="df">●</span><span class="de">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('coach_new1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="feedback">
+        <div class="comp-badge badge-feedback">🗣️ Zor Geri Bildirim</div>
+        <h3>Motivasyon ve Hatalar</h3>
+        <p>Motive bir çalışanınızın raporlarında dikkat çekici hatalar başladı. Bunu ona nasıl iletirsiniz?</p>
+        <div class="case-meta"><span>⏱ 9 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('fb_new1')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="time">
+        <div class="comp-badge badge-time">⏱️ Zaman Yönetimi</div>
+        <h3>Yönetici Olarak Zaman Kullanımı</h3>
+        <p>Gününüz toplantılarla geçiyor, stratejik işlere ve karar almaya zaman kalmıyor. Ne yaparsınız?</p>
+        <div class="case-meta"><span>⏱ 8 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('time_new2')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="time">
+        <div class="comp-badge badge-time">⏱️ Zaman Yönetimi</div>
+        <h3>Sürekli Kesintiler</h3>
+        <p>Ekip gün boyunca kısa sorularla sık sık sizi bölüyor. Planladığınız önemli işleri bitiremiyorsunuz.</p>
+        <div class="case-meta"><span>⏱ 7 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="de">●</span></div></div>
+        <button class="start-btn" onclick="startCase('time_new4')">Vakayı Başlat →</button>
+      </div>
+      <div class="case-card" data-cat="time">
+        <div class="comp-badge badge-time">⏱️ Zaman Yönetimi</div>
+        <h3>Stratejik Zaman</h3>
+        <p>Operasyonel işler vaktinizi alıyor ve yeni büyüme stratejisine yeterince hazırlık yapamıyorsunuz.</p>
+        <div class="case-meta"><span>⏱ 8 dk</span><div class="difficulty"><span class="df">●</span><span class="df">●</span><span class="df">●</span></div></div>
+        <button class="start-btn" onclick="startCase('time_new5')">Vakayı Başlat →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CASE PAGE -->
+<div class="page" id="page-case">
+  <div class="case-layout">
+    <!-- Test mode progress -->
+    <div class="test-progress-bar" id="testProgressBar">
+      <div class="tpb-row">
+        <span class="tpb-label">⚡ Liderlik Seviye Testi</span>
+        <span class="tpb-count" id="tpbCount">Vaka 1 / 5</span>
+      </div>
+      <div class="tpb-dots" id="tpbDots">
+        <div class="tpb-dot active"></div>
+        <div class="tpb-dot"></div>
+        <div class="tpb-dot"></div>
+        <div class="tpb-dot"></div>
+        <div class="tpb-dot"></div>
+      </div>
+    </div>
+    <div class="breadcrumb" id="caseBreadcrumb" onclick="showPage('library')">← <span>Vaka Kütüphanesi</span></div>
+    <div class="case-hero">
+      <div class="cbadge" id="cBadge">💬 Koçluk</div>
+      <h2 id="cTitle">Vaka</h2>
+      <p id="cSubtitle">Açıklama.</p>
+    </div>
+    <div class="scenario-box">
+      <div class="slabel">📋 Senaryo</div>
+      <p class="stext" id="cScenario">Yükleniyor…</p>
+    </div>
+    <div class="q-label" id="cQuestion">Soru</div>
+    <div class="choices-stack" id="cChoices"></div>
+    <button class="submit-btn" id="submitBtn" onclick="submitChoice()" disabled>Cevabı Gönder</button>
+    <div class="ai-thinking" id="aiThinking">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <p>Yapay zeka yanıtınızı analiz ediyor…</p>
+    </div>
+    <div class="feedback-section" id="feedbackSection">
+      <div style="height:28px"></div>
+      <div class="fb-header" id="fbHeader"></div>
+      <div class="fb-cards" id="fbCards"></div>
+      <div class="learning-note"><span class="ni">📚</span><div><h4>Mini Öğrenme Notu</h4><p id="fbNote"></p></div></div>
+      <div class="next-actions" id="nextActions">
+        <button class="btn-outline" onclick="showPage('library')">← Kütüphaneye Dön</button>
+        <button class="btn-primary" onclick="showPage('library')">Başka Vaka Dene →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEST RESULT PAGE -->
+<div class="page" id="page-testresult">
+  <div class="result-layout">
+    <div class="result-hero">
+      <div class="result-badge">✦ Test Tamamlandı</div>
+      <div class="result-level" id="resultLevelTitle">Gelişen Lider</div>
+      <div class="result-level-sub" id="resultLevelSub">5 vakadan güçlü kararlar aldınız. Aşağıda detaylı analizinizi görebilirsiniz.</div>
+      <div class="result-score-row">
+        <div class="result-score-circles" id="resultScoreCircles"></div>
+        <div class="result-score-text" id="resultScoreText">5 vakadan 0 güçlü seçim</div>
+      </div>
+    </div>
+
+    <div class="result-cards" id="resultCards"></div>
+
+    <div style="font-size:13px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;">Vaka Bazlı Değerlendirme</div>
+    <div class="result-case-list" id="resultCaseList"></div>
+
+    <div class="result-cta-row">
+      <button class="result-cta-primary" onclick="showPage('library')">Kütüphane'yi Keşfet →</button>
+      <button class="result-cta-secondary" onclick="showPage('dashboard')">📊 Liderlik Analizi</button>
+      <button class="result-cta-secondary" onclick="startTest()">Testi Tekrarla</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <div class="dash-layout">
+    <div class="dash-greeting">
+      <h1>Liderlik Analizi 📊</h1>
+      <p>Tamamladığınız vakalara göre liderlik yaklaşımınızı keşfedin.</p>
+    </div>
+
+    <!-- Onboarding Guide — shown when no cases completed -->
+    <div class="guide-banner" id="guideBanner">
+      <div class="guide-banner-icon">🗺️</div>
+      <div class="guide-banner-body">
+        <h4>Liderlik profilinizi keşfetmeye hazır mısınız?</h4>
+        <p>Liderlik profilinizi keşfetmek için önce vakaları çözün. Tamamladığınız vakaların ardından <strong style="color:white;">"Liderlik Analizi"</strong> bölümünden liderlik yaklaşımınızı görüntüleyebilirsiniz.</p>
+        <div class="guide-banner-steps">
+          <div class="guide-step"><span class="guide-step-num">1</span><span>Vaka Kütüphanesi'ne git</span></div>
+          <div class="guide-step"><span class="guide-step-num">2</span><span>Senaryo üzerinden karar ver</span></div>
+          <div class="guide-step"><span class="guide-step-num">3</span><span>Liderlik profilini görüntüle</span></div>
+        </div>
+      </div>
+      <button class="guide-banner-cta" onclick="showPage('library')">Vakalara Git →</button>
+    </div>
+    <div class="dash-grid">
+      <div class="metric-card">
+        <div class="m-label">Tamamlanan Vaka</div>
+        <div class="m-value" id="dashCompleted">0</div>
+        <div><span class="m-badge badge-up">Bu oturumda</span></div>
+      </div>
+      <div class="level-card">
+        <div class="m-label">Liderlik Seviyesi</div>
+        <div class="m-value">Lv. 1</div>
+        <div class="level-name">🌱 Gelişen Lider</div>
+        <div class="lbar-bg"><div class="lbar-fill" id="xpBar" style="width:10%"></div></div>
+        <div class="lbar-label">Daha fazla vaka tamamla →</div>
+      </div>
+    </div>
+    <div class="dash-two-col">
+      <div class="chart-card">
+        <h3>Yetkinlik Profili</h3>
+        <div class="comp-bars" id="dashBars">
+          <div style="text-align:center;padding:24px;color:var(--mist);font-size:13px;">Vaka tamamladıkça profiliniz oluşur.</div>
+        </div>
+        <div class="dev-tip">
+          <div class="dt-label">💡 Öneri</div>
+        <p>Farklı yetkinliklerdeki vakaları çözerek pratik yapabilirsiniz.</p>
+        </div>
+      </div>
+      <div>
+        <div class="chart-card" style="margin-bottom:16px;">
+          <h3>Son Tamamlanan Vakalar</h3>
+          <div id="dashRecent"><div style="text-align:center;padding:20px;color:var(--mist);font-size:13px;">Henüz vaka tamamlanmadı.</div></div>
+        </div>
+        <div class="chart-card">
+          <h3>Rozetler</h3>
+          <div class="badge-row">
+            <div class="badge-item locked" id="badge0"><span class="bi-icon">🏆</span><div class="bi-name">İlk Vaka</div></div>
+            <div class="badge-item locked" id="badge2"><span class="bi-icon">🔥</span><div class="bi-name">5 Serisi</div></div>
+            <div class="badge-item locked" id="badge3"><span class="bi-icon">🎓</span><div class="bi-name">Koçluk Pro</div></div>
+            <div class="badge-item locked" id="badge4"><span class="bi-icon">🌟</span><div class="bi-name">Uzman</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;text-align:center;" id="reportCTA" style="display:none">
+      <div style="background:linear-gradient(135deg,var(--sage-pale),var(--amber-pale));border:1px solid var(--border);border-radius:var(--rl);padding:32px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--sage);margin-bottom:8px;">✦ AI Destekli</div>
+          <h3 style="font-family:'Fraunces',serif;font-size:22px;margin-bottom:8px;line-height:1.3;">Kişisel Gelişim Raporunuzu Görün</h3>
+          <p style="color:var(--slate);font-size:13px;">Tamamladığınız vakalar analiz ediliyor — yetkinlik bazlı, AI destekli gelişim raporu hazır.</p>
+        </div>
+        <button class="btn-primary" onclick="showPage('report')" style="white-space:nowrap;padding:14px 28px;">📊 Raporu Gör →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- REPORT PAGE -->
+<div class="page" id="page-report">
+  <div class="report-layout">
+
+    <!-- Locked state (no cases completed) -->
+    <div class="report-locked" id="reportLocked">
+      <div class="lock-icon">📊</div>
+      <h2>Gelişim Raporunuz Hazırlanıyor</h2>
+      <p>En az 1 vaka tamamladığınızda kişisel gelişim raporunuz oluşturulur.<br>Yetkinlik bazlı analiz ve AI destekli önerileriniz burada görünecek.</p>
+      <button class="btn-primary" onclick="showPage('library')">Vaka Kütüphanesine Git →</button>
+    </div>
+
+    <!-- Report content (shown when cases completed) -->
+    <div id="reportContent" style="display:none">
+
+      <!-- Header -->
+      <div class="report-header">
+        <h1>Kişisel Gelişim Raporu</h1>
+        <p>Tamamladığınız vakalara dayalı yetkinlik analizi ve AI destekli gelişim önerileri.</p>
+        <div class="report-meta">
+          <div class="r-meta-chip">📅 Oluşturulma: <span id="reportDate">—</span></div>
+          <div class="r-meta-chip">✅ Tamamlanan: <span id="reportCaseCount">0</span> vaka</div>
+          <div class="r-meta-chip">🧠 Çalışılan: <span id="reportCompCount">0</span> yetkinlik</div>
+        </div>
+      </div>
+
+      <!-- Summary cards -->
+      <div class="report-summary">
+        <div class="rs-card highlight">
+          <div class="rs-num" id="rsTotalCases">0</div>
+          <div class="rs-label">Toplam Vaka</div>
+          <div class="rs-sub">Tamamlandı</div>
+        </div>
+        <div class="rs-card">
+          <div class="rs-num" id="rsStrongCount">—</div>
+          <div class="rs-label">Güçlü Alan</div>
+          <div class="rs-sub" id="rsStrongName">—</div>
+        </div>
+        <div class="rs-card">
+          <div class="rs-num" id="rsDevelopCount">—</div>
+          <div class="rs-label">Gelişim Alanı</div>
+          <div class="rs-sub" id="rsDevelopName">—</div>
+        </div>
+        <div class="rs-card">
+          <div class="rs-num" id="rsVariety">0</div>
+          <div class="rs-label">Yetkinlik Çeşitliliği</div>
+          <div class="rs-sub">Farklı alan</div>
+        </div>
+      </div>
+
+      <!-- Competency Matrix -->
+      <div class="comp-matrix">
+        <div class="section-title">Yetkinlik Matrisi</div>
+        <div class="matrix-grid" id="matrixGrid"></div>
+      </div>
+
+      <!-- AI Deep Analysis -->
+      <div class="ai-analysis" id="aiAnalysisBlock">
+        <div class="ai-analysis-tag">✦ AI Destekli Derin Analiz</div>
+        <h2>Liderlik Profil Analizi</h2>
+        <div class="ai-analysis-loading" id="aiAnalysisLoading">
+          <div class="ai-spin"></div>
+          <div style="color:rgba(255,255,255,.6);font-size:13px;">AI verileriniz analiz ediyor…</div>
+        </div>
+        <div class="ai-analysis-content" id="aiAnalysisContent">
+          <div class="ai-section">
+            <div class="ai-section-label">Genel Liderlik Profili</div>
+            <div class="ai-section-text" id="aiProfile">—</div>
+          </div>
+          <div class="ai-section">
+            <div class="ai-section-label">Güçlü Yönleriniz</div>
+            <div class="ai-strengths" id="aiStrengths"></div>
+          </div>
+          <div class="ai-section">
+            <div class="ai-section-label">Odaklanmanız Gereken Alanlar</div>
+            <div class="ai-focus-tags" id="aiFocus"></div>
+          </div>
+          <div class="ai-section">
+            <div class="ai-section-label">Kişiselleştirilmiş Gelişim Önerileri</div>
+            <div class="ai-rec-list" id="aiRecs"></div>
+          </div>
+          <div class="ai-section">
+            <div class="ai-section-label">Sonraki 30 Gün İçin Eylem Planı</div>
+            <div class="ai-section-text" id="aiActionPlan">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Behavioral Patterns -->
+      <div class="patterns-section">
+        <div class="section-title">Davranış Örüntüleriniz</div>
+        <div id="patternsGrid"></div>
+      </div>
+
+      <!-- Case History -->
+      <div class="history-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div class="section-title" style="margin-bottom:0">Çözülen Vakalar</div>
+        </div>
+        <div class="history-table">
+          <div class="history-head">
+            <div>Vaka</div>
+            <div>Yetkinlik</div>
+            <div>Seçim</div>
+          </div>
+          <div id="historyRows"></div>
+        </div>
+      </div>
+
+      <!-- Refresh -->
+      <div class="report-actions">
+        <button class="btn-outline" onclick="showPage('library')">← Yeni Vaka Dene</button>
+        <button class="report-gen-btn" id="refreshReportBtn" onclick="buildReport()">✦ Raporu Yenile</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ STATE ═══
+let selectedChoice = null;
+let currentCaseData = null;
+
+// Test mode state
+let testMode = false;
+const TEST_CASES = ['listening1','delegation3','feedback1','conflict2','time2'];
+let testStep = 0;  // 0-based index
+let testResults = []; // {caseId, caseTitle, comp, choice, feedbackTitle, isEffective}
+
+let stats = {
+  completed: 0,
+  competencies: {},          // { compName: count }
+  compChoices: {},           // { compName: [{choice, caseTitle, feedback_summary}] }
+  history: [],               // full case log
+  recent: []
+};
+
+// ═══ NAV ═══
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  const prog = { home:0, test:10, library:20, case:60, dashboard:90, report:100, testresult:100 };
+  document.getElementById('progressBar').style.width = (prog[name]||0) + '%';
+  if (name === 'dashboard') updateDashboard();
+  if (name === 'report') buildReport();
+}
+
+// ═══ TEST FLOW ═══
+function startTest() {
+  testMode = true;
+  testStep = 0;
+  testResults = [];
+  loadTestCase();
+}
+
+function loadTestCase() {
+  const caseId = TEST_CASES[testStep];
+  // Update breadcrumb
+  const bc = document.getElementById('caseBreadcrumb');
+  bc.onclick = () => { if(confirm('Testi bırakmak istediğinizden emin misiniz?')) { testMode=false; showPage('test'); }};
+  bc.innerHTML = '← <span>Testi Bırak</span>';
+  startCase(caseId, true);
+}
+
+function updateTestProgress() {
+  const bar = document.getElementById('testProgressBar');
+  bar.classList.add('show');
+  document.getElementById('tpbCount').textContent = `Vaka ${testStep + 1} / 5`;
+  const dots = document.getElementById('tpbDots').children;
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].classList.remove('done','active');
+    if (i < testStep) dots[i].classList.add('done');
+    else if (i === testStep) dots[i].classList.add('active');
+  }
+}
+
+function showTestResult() {
+  const strong = testResults.filter(r => r.isEffective).length;
+  const total = testResults.length;
+
+  // Level logic
+  let levelTitle, levelEmoji, levelSub;
+  if (strong >= 4) {
+    levelEmoji = '🏆'; levelTitle = 'İleri Seviye Lider';
+    levelSub = `5 vakadan ${strong} tanesinde güçlü yaklaşımı seçtiniz. Liderlik sezgileriniz oldukça gelişmiş.`;
+  } else if (strong >= 2) {
+    levelEmoji = '🌿'; levelTitle = 'Gelişen Lider';
+    levelSub = `5 vakadan ${strong} tanesinde güçlü yaklaşımı seçtiniz. Birkaç alanda odaklanarak hızla ilerleyebilirsiniz.`;
+  } else {
+    levelEmoji = '🌱'; levelTitle = 'Başlangıç Seviyesi';
+    levelSub = `5 vakadan ${strong} tanesinde güçlü yaklaşımı seçtiniz. Bu bir başlangıç — her vaka sizi geliştiriyor.`;
+  }
+
+  document.getElementById('resultLevelTitle').textContent = levelEmoji + ' ' + levelTitle;
+  document.getElementById('resultLevelSub').textContent = levelSub;
+
+  // Score circles
+  const circles = Array.from({length:5},(_,i) =>
+    `<div class="rsc ${i < strong ? 'filled' : ''}"></div>`).join('');
+  document.getElementById('resultScoreCircles').innerHTML = circles;
+  document.getElementById('resultScoreText').textContent = `5 vakadan ${strong} güçlü seçim`;
+
+  // Summary cards
+  const strongComps = testResults.filter(r=>r.isEffective).map(r=>r.comp);
+  const developComps = testResults.filter(r=>!r.isEffective).map(r=>r.comp);
+  document.getElementById('resultCards').innerHTML = `
+    <div class="result-card">
+      <h4 class="strong">✅ Güçlü Yönleriniz</h4>
+      ${strongComps.length ? strongComps.map(c=>`<div style="font-size:13px;color:var(--ink);margin-bottom:7px;font-weight:500;">• ${c}</div>`).join('') : '<div style="font-size:13px;color:var(--mist);">Daha fazla vaka çözerek güçlü yönlerinizi keşfedin.</div>'}
+    </div>
+    <div class="result-card">
+      <h4 class="develop">🎯 Gelişim Alanlarınız</h4>
+      ${developComps.length ? developComps.map(c=>`<div style="font-size:13px;color:var(--ink);margin-bottom:7px;font-weight:500;">• ${c}</div>`).join('') : '<div style="font-size:13px;color:var(--mist);">Tüm yetkinliklerde güçlü bir performans sergiledинiz!</div>'}
+    </div>`;
+
+  // Case by case list
+  document.getElementById('resultCaseList').innerHTML = testResults.map((r,i) => `
+    <div class="rcl-item">
+      <div class="rcl-num ${r.isEffective?'strong':'develop'}">${i+1}</div>
+      <div class="rcl-body">
+        <div class="rcl-title">${r.caseTitle}</div>
+        <div class="rcl-comp">${r.comp}</div>
+      </div>
+      <span class="rcl-tag ${r.isEffective?'strong':'develop'}">${r.feedbackTitle}</span>
+    </div>`).join('');
+
+  showPage('testresult');
+}
+
+// ═══ STATIC CASES ═══
+const cases = {
+  listening1:{
+    badge:'👂 Etkin Dinleme',title:'Performans Düşüşünü Anlamak',
+    subtitle:'Etkin dinleme ve koçluk yetkinliğinizi çalıştırır.',
+    scenario:'Ahmet, takımınızda 2 yıldır çalışan bir yazılım geliştirici. Geçen yıl oldukça iyi performans sergiliyordu. Ancak son 3 aydır sprint hedeflerinin yalnızca %60\'ını tamamlıyor, stand-up\'larda çok kısa konuşuyor ve ekip arkadaşlarıyla iletişimi azalmış görünüyor. Daha önce performans konusunda resmi görüşme yapılmadı. Bugün bire bir görüşmeniz var.',
+    question:'Görüşmeye nasıl başlarsınız?',
+    competency:'Etkin Dinleme',
+    choices:[
+      {letter:'A',text:'Ahmet\'e performansının düştüğünü ve bunun kabul edilemez olduğunu söylersiniz.'},
+      {letter:'B',text:'Son dönemde performansında değişiklik fark ettiğinizi belirtir, arkasındaki nedenleri anlamaya çalışırsınız.'},
+      {letter:'C',text:'Performansı fazla konuşmadan sadece yeni sprint hedeflerini hatırlatırsınız.'}
+    ],
+    feedbacks:{
+      A:{title:'Doğrudan Yüzleşme',summary:'Hızlı dile getirir ama çalışan savunmaya geçebilir.',tags:['Geri Bildirim','Savunmacılık Riski'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'"Kabul edilemez" ifadesi çalışanı dinlemeden yargılar. Ahmet\'in düşüşü kişisel zorluk, iş yükü veya takım dinamiğinden kaynaklanıyor olabilir. Bu açılış güveni kırar.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Performans görüşmelerini yargılama değil anlama çerçevesinde açarlar. Veriler ortada olsa bile önce çalışanın perspektifini dinlerler.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'"Ahmet, son dönemde bazı değişimler gözlemledim. Önce seni dinlemek istiyorum — nasıl gidiyor?" Bu hem gözlemi paylaşır hem alan açar.'},
+        {icon:'👥',type:'impact',title:'Takım Üzerindeki Etkisi',text:'"Zorlandığımda yargılanırım" mesajı psikolojik güvensizliğe yol açar. Sorunlar geç bildirilir, küçük meseleler büyür.'}
+      ],note:'Etkin dinleme modelinde temel kural: yargılamadan önce anlamak. İlk 5 dakika çalışanın konuşmasına ayrılmalı.'},
+      B:{title:'Etkin Dinleme ✓',summary:'Gözlemi paylaşır, nedeni anlamaya çalışır — etkin dinlemenin özüdür.',tags:['Etkin Dinleme','Güven Kurma'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü Bir Yaklaşım?',text:'Değişimi gözlem olarak çerçeveleyip sebebini sormak çalışanın kendini ifade etmesine alan açar. Gerçek nedeni ancak dinleyerek öğrenebilirsiniz.'},
+        {icon:'🎯',type:'action',title:'Güçlendirici Takip Soruları',text:'"Bu dönemde seni en çok ne yordu?" veya "Destek alabileceğin bir şey var mı?" gibi açık uçlu sorular konu derinliğini artırır.'},
+        {icon:'⚡',type:'warning',title:'Dikkat Edilmesi Gereken',text:'Yalnızca dinlemek yeterli değil. Görüşme sonunda net ilerleme planı ve paylaşılan beklentiler olmalı.'},
+        {icon:'👥',type:'impact',title:'Takım Üzerindeki Etkisi',text:'Dinleyen liderler ekiplerinde psikolojik güven inşa eder. Çalışanlar sorunlarını erken paylaşır.'}
+      ],note:'"Etkin dinleme" sessiz kalmak değildir. Göz teması, yansıtma soruları ("Bunu biraz açar mısın?") ve özetleme temel davranışlardır.'},
+      C:{title:'Sorundan Kaçınma',summary:'Konuyu ertelemek kısa vadede konforu korur, uzun vadede sorunu büyütür.',tags:['Kaçınma Riski'],cards:[
+        {icon:'🚫',type:'warning',title:'Neden Sınırlı Kalır?',text:'Performans sorununu ele almadan yalnızca hedefleri hatırlatmak "yöneticim fark etmedi" düşüncesine yol açar. Sorun büyümeye devam eder.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Zor konuları ertelemenin kısa vadeli rahatlık sağladığını bilirler, ama zamanında müdahalenin hem çalışan hem ekip için daha iyi olduğunu da.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Hedefleri hatırlatırken gözlemi de ekleyin: "Yeni hedefleri konuşmak istiyorum ama önce son dönemin nasıl geçtiğini anlamak istiyorum."'},
+        {icon:'👥',type:'impact',title:'Takım Üzerindeki Etkisi',text:'Performans sorunlarını görmezden gelen liderler ekipte adaletsizlik algısı yaratır. "Neden bazıları hesap vermeden geçiniyor?" sorusu başlar.'}
+      ],note:'Araştırmalar yöneticilerin %69\'unun zor geri bildirimden kaçındığını gösteriyor. Zamanında geri bildirim geç vermekten çok daha az zarar verir.'}
+    }
+  },
+  delegation3:{
+    badge:'🎯 Delegasyon',title:'Kritik Raporu Kime Devredeceksiniz?',
+    subtitle:'Etkili delegasyon ve ekip geliştirme yetkinliğinizi çalıştırır.',competency:'Delegasyon',
+    scenario:'Takımınızda 6 kişi çalışıyor ve önümüzdeki hafta üst yönetime önemli bir rapor sunulacak. Rapor kapsamlı veri analizi içeriyor. Ekibinizde bu konuda güçlü ama daha önce böyle kritik bir sunum hazırlamamış bir çalışan var. Zamanınız sınırlı ve rapor kalitesi yakından takip edilecek.',
+    question:'Bu görevi nasıl yönetirsiniz?',
+    choices:[
+      {letter:'A',text:'Raporu kendiniz hazırlarsınız çünkü risk almak istemezsiniz.'},
+      {letter:'B',text:'Raporu çalışana devredersiniz ancak her adımı detaylı şekilde kontrol edersiniz.'},
+      {letter:'C',text:'Raporu çalışana devreder, beklentileri net açıklar ve belirli kontrol noktaları oluşturursunuz.'}
+    ],
+    feedbacks:{
+      A:{title:'Her Şeyi Kendiniz Yapma',summary:'Kısa vadede güvenli görünür, uzun vadede ekip gelişimini sınırlar.',tags:['Ekip Gelişimi Engeli'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Her kritik görevi kendiniz yaparsanız ekibinizin gelişim fırsatlarını elinden alır. Liderlik işi yapmak değil, doğru kişinin yapmasını sağlamaktır.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'"Bu çalışan bu görevle büyüyebilir mi?" sorusu en az "Hatasız tamamlanır mı?" sorusu kadar önemlidir.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Görevi devredin ama yapılandırın. Beklentiyi netleştirin, erken kontrol noktası koyun.'},
+        {icon:'👥',type:'impact',title:'Takım Üzerindeki Etkisi',text:'"Bize güvenmiyor" algısı ekip motivasyonunu düşürür.'}
+      ],note:'Delegasyon korkusu çoğunlukla "kimse benim kadar iyi yapamaz" inancından gelir.'},
+      B:{title:'Görünürde Delegasyon / Mikro Yönetim',summary:'Görevi devretmek iyi başlangıç — her adımı kontrol etmek avantajları ortadan kaldırır.',tags:['Mikro Yönetim Riski'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Her adımı kontrol etmek "Sana güvenmiyorum" mesajı verir.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Yapılandırılmış kontrol noktaları kullanırlar.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Net beklenti ve sınırlı kontrol noktaları. Sonuca odaklanın.'},
+        {icon:'👥',type:'impact',title:'Takım Üzerindeki Etkisi',text:'Mikro yönetilen çalışanlar inisiyatif almayı bırakır.'}
+      ],note:'Delegasyon bir spektrumdur. Amacınız çalışanı güvenli bırakma noktasına taşımaktır.'},
+      C:{title:'Etkili Delegasyon ✓',summary:'Sorumluluk verir, beklentiyi netleştirir, kontrol mekanizması kurar.',tags:['Delegasyon','Ekip Gelişimi'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü Bir Yaklaşım?',text:'Net beklentiler belirsizliği ortadan kaldırır. Kontrol noktaları çalışanın kaybolmasını önler.'},
+        {icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'"Çarşamba taslağı paylaş, Cuma son hali gözden geçirelim" — net, zamanlı, sınırlı.'},
+        {icon:'⚡',type:'warning',title:'Dikkat Edilmesi Gereken',text:'"İyi rapor" değil somut başarı kriterleri belirleyin.'},
+        {icon:'👥',type:'impact',title:'Takım Üzerindeki Etkisi',text:'Görev sahiplenen çalışan gelecekte daha büyük sorumluluklar için hazır hale gelir.'}
+      ],note:'SMART delegasyon: Specific, Measurable, Achievable, Relevant, Time-bound.'}
+    }
+  },
+  feedback1:{
+    badge:'🗣️ Zor Geri Bildirim',title:'Toplantıda Sözü Kesen Çalışan',
+    subtitle:'Zor geri bildirim verme yetkinliğinizi çalıştırır.',competency:'Zor Geri Bildirim',
+    scenario:'Mehmet takımınızda yeni ama teknik olarak güçlü. Son haftalarda toplantılarda diğerlerinin sözünü sık sık kesiyor ve kendi yaklaşımının daha doğru olduğunu savunuyor. Diğer ekip üyeleri bu durumdan rahatsız olmaya başladı. Bugün Mehmet ile bire bir görüşmeniz var.',
+    question:'Görüşmede nasıl bir yaklaşım benimsersiniz?',
+    choices:[
+      {letter:'A',text:'Davranışının ekip üzerinde olumsuz etki yarattığını açık şekilde paylaşırsınız.'},
+      {letter:'B',text:'Konuyu çok büyütmemek için görmezden gelirsiniz.'},
+      {letter:'C',text:'Mehmet\'e doğrudan eleştiri yöneltir, davranışının kabul edilemez olduğunu söylersiniz.'}
+    ],
+    feedbacks:{
+      A:{title:'Davranış Odaklı Geri Bildirim ✓',summary:'Kişiyi değil davranışı ve etkisini ele alır.',tags:['SBI Modeli','Güçlü Yaklaşım'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü Bir Yaklaşım?',text:'"Davranışın şu etkiyi yaratıyor" çerçevesi çalışanı saldırı altında hissettirmez; farkındalık kazanmasını sağlar.'},
+        {icon:'🎯',type:'action',title:'Nasıl Çerçevelenir?',text:'"Toplantılarda teknik katkıların değerli. Ancak başkasının cümlesi bitmeden araya girdiğini fark ediyorum."'},
+        {icon:'⚡',type:'warning',title:'Dikkat',text:'Geri bildirimi verdikten sonra Mehmet\'e de söz verin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'"Davranışlar ele alınır" mesajı psikolojik güvenliği artırır.'}
+      ],note:'SBI Modeli: Situation → Behavior → Impact.'},
+      B:{title:'Görmezden Gelme',summary:'İyi niyet ama ele alınmayan davranış büyür.',tags:['Kaçınma Riski'],cards:[
+        {icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Mehmet\'e "bu normal" mesajı verir. Diğerleri "lider müdahale etmiyor" diye düşünür.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler',text:'Küçük davranışsal sorunları erken ele alırlar.'},
+        {icon:'🔄',type:'action',title:'Alternatif',text:'"Mehmet, bugünkü toplantıda bir şey gözlemledim, 10 dakikan var mı?"'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Sessiz kalan lider "sorunlar önemsiz" algısı yaratır.'}
+      ],note:'Geri bildirim vermeme, vermenin rahatsızlığından çok daha büyük zarar verir.'},
+      C:{title:'Doğrudan Eleştiri',summary:'Mesaj net ama yanlış çerçeveleme savunmayı tetikler.',tags:['Savunmacılık Riski'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'"Kabul edilemez" ifadesi savunmayı tetikler. Savunmadaki çalışan geri bildirimi içselleştirmez.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler',text:'Netlik ile saygıyı birlikte tutarlar.'},
+        {icon:'🔄',type:'action',title:'Çerçeveleme',text:'Kişiyi değil davranışı hedef alın.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Sert eleştiri alışkanlığı toplantı dinamiklerini bozar.'}
+      ],note:'"5 olumlu: 1 gelişim" oranı geri bildirimi daha etkili kılar.'}
+    }
+  },
+  conflict2:{
+    badge:'⚔️ Çatışma Yönetimi',title:'İki Çalışan Arasındaki Gerginlik',
+    subtitle:'Çatışma yönetimi ve tarafsız liderlik yetkinliğinizi çalıştırır.',competency:'Çatışma Yönetimi',
+    scenario:'Ekibinizde iki çalışan arasında son haftalarda gerginlik oluştu. Proje toplantılarında birbirlerinin fikirlerini sık sık eleştiriyorlar ve iletişimleri giderek daha gergin hale geliyor. Bu durum ekip toplantılarının verimliliğini de etkilemeye başladı.',
+    question:'Bu çatışmayı nasıl ele alırsınız?',
+    choices:[
+      {letter:'A',text:'Her iki çalışanı ayrı ayrı uyarırsınız.'},
+      {letter:'B',text:'İki çalışanla birlikte görüşme yaparak konuyu açık şekilde konuşursunuz.'},
+      {letter:'C',text:'Sorunun zamanla kendiliğinden çözüleceğini düşünürsünüz.'}
+    ],
+    feedbacks:{
+      A:{title:'Ayrı Ayrı Uyarma',summary:'Her tarafı dinlemek değerli ama kök neden çözülmez.',tags:['Kısmi Müdahale'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Her taraf "ben haklıyım" diye düşünebilir. Ortak zemin kurulmaz.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler',text:'Bireysel görüşmeleri hazırlık olarak kullanır, sonra ortak diyalog kurarlar.'},
+        {icon:'🔄',type:'action',title:'Alternatif',text:'Önce ayrı dinleyin, sonra ortak görüşme düzenleyin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Çatışmanın ele alınması "lider yönetebiliyor" güvenini verir.'}
+      ],note:'Shuttle diplomacy bazen gereklidir ama tek başına yeterli değildir.'},
+      B:{title:'Birlikte Diyalog ✓',summary:'Yanlış anlamaları yüzeye çıkarır, ortak çözüme zemin hazırlar.',tags:['Arabuluculuk','Güçlü Yaklaşım'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Çatışmalar çoğunlukla yanlış anlamadan kaynaklanır. Tarafları konuşturmak bunu görünür kılar.'},
+        {icon:'🎯',type:'action',title:'Yapılandırma',text:'Kuralları belirleyin: "Amaç suçlamak değil, birbirimizi anlamak."'},
+        {icon:'⚡',type:'warning',title:'Dikkat',text:'Taraf tutmaktan kaçının. Kendinizi ortam kurucu olarak konumlandırın.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Başarıyla yönetilen çatışma ekip güvenini artırır.'}
+      ],note:'Thomas-Kilmann: En sürdürülebilir sonuç "İşbirliği" yaklaşımıyla gelir.'},
+      C:{title:'Bekleme ve İzleme',summary:'Zamanın çözeceği beklentisi yanıltıcıdır.',tags:['Kaçınma Riski'],cards:[
+        {icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Çatışmalar kendiliğinden çözülmez; bastırılır ya da büyür.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler',text:'Erken müdahale ilkesini benimserler.'},
+        {icon:'🔄',type:'action',title:'Alternatif',text:'"İkiniz arasında gerilim fark ettim, konuşmak istiyorum."'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Müdahale etmeyen lider çatışmanın normalleşmesine zemin hazırlar.'}
+      ],note:'Sağlıklı fikir ayrılığı yenilik getirir. Ama kişisel gerginlik bir liderlik meselesidir.'}
+    }
+  },
+  time2:{
+    badge:'⏱️ Zaman Yönetimi',title:'Üç Proje, Sınırsız Acil Talepler',
+    subtitle:'Önceliklendirme ve ekip yönetimi yetkinliğinizi çalıştırır.',competency:'Zaman Yönetimi',
+    scenario:'Ekibiniz aynı anda üç önemli projede çalışıyor. Çalışanlar farklı yöneticilerden gelen acil talepler nedeniyle hangi işe öncelik vereceklerini anlamakta zorlanıyor. Bazı çalışanlar sürekli mesai yapmaya başladıklarını söylüyor.',
+    question:'Bu durumu nasıl ele alırsınız?',
+    choices:[
+      {letter:'A',text:'Ekibe tüm işlerin aynı derecede önemli olduğunu söylersiniz.'},
+      {letter:'B',text:'Projeleri öncelik sırasına koyar ve ekip için net bir plan oluşturursunuz.'},
+      {letter:'C',text:'Her çalışan kendi önceliğini belirlesin dersiniz.'}
+    ],
+    feedbacks:{
+      A:{title:'"Her Şey Önemli" Yaklaşımı',summary:'Her şeyin öncelik olduğu yerde hiçbir şeyin önceliği yoktur.',tags:['Önceliklendirme Eksikliği'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'"Her şey önemli" mesajı belirsizliği artırır. Ekip karar yorgunluğu yaşar.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler',text:'Önceliklendirme liderlik sorumluluğunun merkezindedir.'},
+        {icon:'🔄',type:'action',title:'Alternatif',text:'Projeleri etki ve aciliyet matrisine göre değerlendirin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Belirsiz öncelikler tükenmişliği besler.'}
+      ],note:'Eisenhower Matrisi: İşleri acil/önemli ekseninde sınıflandırmak netlik sağlar.'},
+      B:{title:'Öncelik Planlaması ✓',summary:'Netlik sağlar, enerjiyi doğru yönlendirir.',tags:['Zaman Yönetimi','Güçlü Yaklaşım'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Net öncelik sırası çalışanların karar yükünü azaltır.'},
+        {icon:'🎯',type:'action',title:'Plan',text:'Önce kendiniz değerlendirin, sonra "Bu hafta 1. önceliğimiz X" mesajını verin.'},
+        {icon:'⚡',type:'warning',title:'Dikkat',text:'Haftalık öncelik güncellemesi şeffaflığı korur.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Öncelikleri net olan ekip daha az stres yaşar.'}
+      ],note:'"Öncelik belirlemek, en önemli şeye evet demektir."'},
+      C:{title:'Kişisel Önceliklendirmeye Bırakma',summary:'Özerklik değerli ama rehberlik olmadan ekibi dağıtır.',tags:['Koordinasyon Riski'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Herkes farklı şeye odaklanır, senkronizasyon bozulur.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler',text:'Özerkliği yapılandırılmış şekilde verirler.'},
+        {icon:'🔄',type:'action',title:'Alternatif',text:'"Ne" konusunda liderlik, "nasıl" konusunda özerklik.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Koordinasyonsuz ekip çakışma ve tekrar eden iş yaşar.'}
+      ],note:'Önceliklendirmeyi tamamen devretmek liderlik görevinden kaçmaktır.'}
+    }
+  },
+  collaboration1:{
+    badge:'🤝 İş Birliği',title:'Güven İnşa Eden Liderlik',
+    subtitle:'Kapsayıcı liderlik ve psikolojik güvenlik yaratma yetkinliğinizi çalıştırır.',competency:'İş Birliği',
+    scenario:'Bir teknoloji şirketinde yeni bir ürün geliştirme projesinin liderliğini üstlendiniz. Projede farklı departmanlardan gelen 8 kişilik bir ekip çalışıyor. Projenin ilk haftalarında bazı ekip üyeleri toplantılarda çok aktifken, bazıları neredeyse hiç konuşmuyor. Özellikle deneyimli geliştiricilerden biri olan Burak’ın toplantılarda neredeyse hiç görüş paylaşmadığını fark ediyorsunuz. Ancak bire bir konuşmalarda oldukça güçlü fikirleri olduğunu görüyorsunuz. Ekip toplantılarında bazı üyelerin daha baskın konuşması nedeniyle bazı fikirlerin ortaya çıkmadığını düşünüyorsunuz.',
+    question:'Bir lider olarak bu durumda nasıl bir yaklaşım benimsemelisiniz?',
+    choices:[
+      {letter:'A',text:'Toplantılarda konuşan kişilerin konuşmasına izin vererek sürecin doğal akışına bırakmak.'},
+      {letter:'B',text:'Sessiz kalan ekip üyelerinin de görüşlerini paylaşmasını teşvik edecek bir toplantı ortamı oluşturmak.'},
+      {letter:'C',text:'Proje kararlarını toplantı dışında bire bir görüşmelerle almak.'},
+      {letter:'D',text:'Toplantı süresini kısaltarak tartışmaları minimumda tutmak.'}
+    ],
+    feedbacks:{
+      A:{title:'Süreci Kendi Haline Bırakma',summary:'Baskın seslerin öne çıkmasına izin vermek, potansiyel fikirleri yok eder.',tags:['Kapsayıcılık Eksikliği'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Doğal akışa bırakmak, dışa dönük çalışanların alanı domine etmesine yol açar. Burak gibi değerli uzmanlıkları olan ancak sessiz kalanların katkısı kaybedilir.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Toplantıların fasilitasyonunu bilinçli olarak yönetirler, herkese eşit konuşma alanı yaratırlar.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Toplantı öncesi gündemi paylaşıp, toplantı sırasında herkese sırayla söz verebilirsiniz.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Sessiz çalışanlar kendilerini dışlanmış hisseder, aidiyet duyguları zedelenir.'}
+      ],note:'Psikolojik güvenliğin olmadığı ortamlarda sadece en yüksek sesliler duyulur.'},
+      B:{title:'Kapsayıcı Ortam Yaratma ✓',summary:'Herkesin sesinin duyulmasını sağlar, ekip içi yaratıcılığı artırır.',tags:['Kapsayıcı Liderlik','Psikolojik Güven'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü Bir Yaklaşım?',text:'Etkili liderler sadece karar almaz, fikirlerin yeşerebileceği ortamı kurar. Bu yaklaşım Burak gibi çalışanların değer katmasına olanak tanır.'},
+        {icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'"Burak, bu modülün mimarisi konusunda senin deneyimin çok fazla, sen ne düşünüyorsun?" diyerek doğrudan ama zorlamadan söz verebilirsiniz.'},
+        {icon:'⚡',type:'warning',title:'Dikkat Edilmesi Gereken',text:'İnsanları konuşmaya zorlamak yerine, fikir belirtmenin güvenli olduğu bir ortam yaratmaya odaklanın.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekip üyeleri fikirlerinin değerli olduğunu hisseder ve bağlılıkları artar.'}
+      ],note:'Araştırmalara göre başarılı ekiplerin en temel özelliği psikolojik güvenliktir.'},
+      C:{title:'Silo Karar Alma',summary:'Bire bir görüşmeler iyidir ancak ekip sinerjisini yok eder.',tags:['Sinerji Kaybı'],cards:[
+        {icon:'🚫',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Kararları toplantı dışında bire bir almak, şeffaflığı zedeler ve ekibin birlikte problem çözme kasını zayıflatır.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Bire bir görüşmeleri hazırlık için kullanır, nihai tartışmaları ekiple birlikte yaparlar.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Burak ile bire bir görüşmede onu toplantıda fikrini paylaşması için cesaretlendirebilirsiniz.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'"Kapalı kapılar ardında kararlar alınıyor" algısı oluşur ve güven azalır.'}
+      ],note:'Liderin görevi bilgi akışının merkezinde olmak değil, ekibin kendi arasında bilgi akışını sağlamaktır.'},
+      D:{title:'Tartışmayı Kesmek',summary:'Zaman kazanılır ancak önemli fikirler hiç gün yüzüne çıkmaz.',tags:['Kaçınma Riski'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Sorunu çözmek yerine tartışmayı kesmek, iletişimi tamamen durdurur. İnovasyon fırsatları kaçırılır.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Tartışmaları verimli hale getirecek yapılar kurarlar, tartışmaları bitirmezler.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Süreyi kısaltmak yerine, zamanı yapılandırın. "Herkesin 2 dakikası var" kuralı getirebilirsiniz.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Fikirlerine değer verilmediğini hisseden ekip, yeni fikir üretmeyi bırakır.'}
+      ],note:'Çatışma ve tartışma her zaman kötü değildir; sağlıklı fikir ayrılıkları gelişimi tetikler.'}
+    }
+  },
+  decision1:{
+    badge:'📈 Karar Verme',title:'Zor Kararlar ve Liderlik',
+    subtitle:'Baskı altında doğru kararı alma ve üst yönetimle şeffaf iletişim.',competency:'Karar Verme',
+    scenario:'Şirketinizde yürütülen önemli bir projede ciddi bir gecikme yaşanıyor. Proje ekibi son haftalarda yoğun şekilde çalışıyor ancak bazı kritik teknik sorunlar nedeniyle ilerleme beklenenden daha yavaş gerçekleşiyor. Üst yönetim projeyi yakından takip ediyor ve teslim tarihinin değişmemesini istiyor. Ancak ekip üyeleri mevcut hızla çalışmaya devam ederse hem kalite riskleri oluşabilir hem de ekipte tükenmişlik ortaya çıkabilir.',
+    question:'Bir lider olarak nasıl bir karar almalısınız?',
+    choices:[
+      {letter:'A',text:'Ekibin daha fazla çalışmasını isteyerek mevcut teslim tarihini korumaya çalışmak.'},
+      {letter:'B',text:'Projenin risklerini ve mevcut durumu üst yönetime açık şekilde iletmek.'},
+      {letter:'C',text:'Sorunun zamanla çözüleceğini düşünerek müdahale etmemek.'},
+      {letter:'D',text:'Ekibe baskı uygulayarak teslim tarihine yetişmelerini istemek.'}
+    ],
+    feedbacks:{
+      A:{title:'Kısa Vadeli Çözüm / Tükenmişlik Riski',summary:'Tarih kurtarılabilir ama kalite ve ekip sağlığı feda edilir.',tags:['Tükenmişlik Riski'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Sürekli fazla mesai, tükenmişliğe ve nihayetinde yetenek kaybına yol açar. Kalite düşeceği için uzun vadede daha büyük maliyet çıkar.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Kısa vadeli baskılar ile uzun vadeli sürdürülebilirliği dengelerler.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Neyin yetişip neyin yetişmeyeceğini önceliklendirip kapsam daraltmasına gidebilirsiniz.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekip "liderimiz bizi korumuyor, sadece tarihi umursuyor" diye düşünür.'}
+      ],note:'Sürekli kriz modunda çalışmak sürdürülebilir bir strateji değildir.'},
+      B:{title:'Şeffaf İletişim ve Eskalasyon ✓',summary:'Gerçekçi durumu masaya yatırır, beklentileri yeniden hizalar.',tags:['Şeffaflık','Cesur Karar'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü Bir Yaklaşım?',text:'Etkili liderler zor gerçekleri doğru şekilde ifade edebilir. Riskleri ve durumu açıkça paylaşmak hem ekibi korur hem de projenin başarısını garanti altına alır.'},
+        {icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'Üst yönetime veriyle gidin: "Mevcut hızla gidersek x tarihte y riskleriyle karşılaşıyoruz. 3 alternatif plan önerim var..."'},
+        {icon:'⚡',type:'warning',title:'Dikkat Edilmesi Gereken',text:'Sadece sorunu değil, çözüm önerilerini de birlikte götürmeniz kritiktir.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Liderin üst yönetime karşı ekibi koruduğunu görmek, ekibin lidere güvenini zirveye taşır.'}
+      ],note:'Gerçekçi bir erteleme, kusurlu ve aceleye gelmiş bir lansmandan çok daha değerlidir.'},
+      C:{title:'Pasif Kalmak / Kaçınma',summary:'Gecikme büyür ve kriz anında müdahale daha yıkıcı olur.',tags:['Risk Büyütme'],cards:[
+        {icon:'🚫',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Zamanla çözüleceğini ummak strateji değildir. Sorunlar genelde büyüyerek geri döner.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Gerçekleri erken kabullenir ve proaktif müdahale ederler.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Teknik darboğazları aşmak için ek kaynak veya uzman desteği isteyin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekip liderliğin zayıf olduğunu ve sorunlarla baş başa kaldıklarını hisseder.'}
+      ],note:'Kötü haberler şarap gibi yıllanmaz; zaman geçtikçe daha da kötüleşir.'},
+      D:{title:'Otoriter Baskı',summary:'Korku iklimi yaratır, hataların saklanmasına neden olur.',tags:['Psikolojik Baskı'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Baskı uygulamak hataların halı altına süpürülmesine neden olur. Sonuçta proje daha büyük bir teknik borçla çıkar.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Engelleri kaldırmaya odaklanırlar, ekibe engel olmaya değil.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Baskı yerine destek olun: "Sizi yavaşlatan en büyük 3 şey nedir ve nasıl yardımcı olabilirim?"'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Moraller dibe vurur, proje biter bitmez istifalar başlayabilir.'}
+      ],note:'Korku kısa vadeli bir hızlandırıcı, uzun vadeli bir zehirdir.'}
+    }
+  },
+  coaching1:{
+    badge:'💬 Koçluk',title:'Ekip Motivasyonu',
+    subtitle:'Başarıyı kutlama ve motivasyon düşüşünü yönetme yetkinliği.',competency:'Koçluk ve Gelişim',
+    scenario:'Bir ürün geliştirme ekibini yönetiyorsunuz. Son aylarda ekip oldukça yoğun çalıştı ve önemli bir ürün lansmanı başarıyla tamamlandı. Ancak lansmandan sonra ekip üyelerinin motivasyonunun düştüğünü fark ediyorsunuz. Toplantılarda enerji seviyesi düşük, bazı çalışanlar yeni projeler konusunda eskisi kadar istekli görünmüyor.',
+    question:'Bir lider olarak bu durumda nasıl bir yaklaşım sergilemek en etkili olur?',
+    choices:[
+      {letter:'A',text:'Ekibin bir sonraki projeye hızlıca odaklanmasını istemek.'},
+      {letter:'B',text:'Ekibin başarılarını görünür kılmak ve katkıları takdir etmek.'},
+      {letter:'C',text:'Performans hedeflerini artırarak ekibi motive etmek.'},
+      {letter:'D',text:'Motivasyon konusunun bireysel bir mesele olduğunu düşünmek.'}
+    ],
+    feedbacks:{
+      A:{title:'Hemen Yeni Hedefe Geçmek',summary:'Tükenmişliği artırır ve başarı hissini yaşamayı engeller.',tags:['Kutlama Eksikliği'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'İnsanlar makine değildir. Yoğun bir eforun ardından nefes almaya ve başarının tadını çıkarmaya ihtiyaç duyarlar. Hemen yeni iş yüklemek tükenmişlik yaratır.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Geçiş (transition) dönemlerini yönetirler. Kutlama ve dinlenme, yeni yüksek performans için şarttır.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Yeni projenin başlangıç toplantısında bile önce geçen projenin kazanımlarını özetleyin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'"Ne yaparsak yapalım daha fazlası isteniyor" hissi, bağlılığı yok eder.'}
+      ],note:'Sürekli koşturma modu, yaratıcılığı ve motivasyonu öldürür.'},
+      B:{title:'Başarıyı Görünür Kılma ve Takdir ✓',summary:'Eforun karşılık bulduğunu gösterir, anlam ve bağlılık yaratır.',tags:['Takdir Kültürü','Motivasyon'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü Bir Yaklaşım?',text:'Liderler ekiplerin başarısını görünür kılar ve takdir kültürü oluşturur. Büyük bir çabanın ardından başarıların kutlanması ekip bağlılığını yeniden şarj eder.'},
+        {icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'Lansmanın sonuçlarını verilerle paylaşın, her bireyin spesifik katkısını vurgulayarak teşekkür edin. Küçük bir kutlama etkinliği organize edin.'},
+        {icon:'⚡',type:'warning',title:'Dikkat Edilmesi Gereken',text:'Takdirin samimi ve spesifik olması önemlidir. Sadece "iyi işti" demek yerine "şu kriz anındaki çözümün bizi kurtardı" deyin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Görüldüğünü ve takdir edildiğini hisseden ekip, yeni projeler için enerjisini geri kazanır.'}
+      ],note:'İnsanlar maaşları için işe girer, ama takdir edildikleri yerde kalırlar.'},
+      C:{title:'Hedeflerle Baskı Kurmak',summary:'Zaten yorgun olan ekibe kaldıramayacağı bir yük bindirir.',tags:['Yanlış Motivasyon'],cards:[
+        {icon:'🚫',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Motivasyon düşüklüğünün nedeni zorlayıcı hedefin olmaması değil, bir önceki hedefin yorgunluğudur. Hedefi artırmak tam tersi etki yaratır.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Motivasyonun kaynağını anlarlar. Yorgunluk ile hedefsizliği birbirine karıştırmazlar.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Yeni hedefleri belirlerken ekibin katılımını sağlayın, dayatmak yerine birlikte oluşturun.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Pasif agresif direnç ve performans düşüşü başlar.'}
+      ],note:'Hedefler tek başına motive etmez; anlama ve takdire dayalı hedefler motive eder.'},
+      D:{title:'Sorumluluğu Bireye Bırakmak',summary:'Liderlik rolünü reddetmektir.',tags:['Sorumluluktan Kaçınma'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Motivasyon sadece içsel değildir, çevresel faktörlerden ve liderlik ikliminden doğrudan etkilenir.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Ekibin enerji seviyesinin bir numaralı yöneticisi olduklarını bilirler.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Bire bir görüşmelerde çalışanlara "Şu an enerjini ne tüketiyor, ne geri kazandırır?" diye sorun.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Kendi haline bırakılan ekipler, zamanla sinerjilerini kaybederek bir grup bireye dönüşür.'}
+      ],note:'"Motivasyon ateşini yakamazsınız, ama sönmesini engelleyebilirsiniz."'}
+    }
+  },
+  direction1:{
+    badge:'🚀 Yönlendirme',title:'Değişim Sürecinde Liderlik',
+    subtitle:'Direnç yönetimi ve değişim sürecinde anlam yaratma.',competency:'Yönlendirme',
+    scenario:'Şirketinizde yeni bir yazılım sistemi kullanılmaya başlanacak. Bu değişim bazı çalışanların iş yapma biçimini önemli ölçüde değiştirecek. Ekip üyelerinin bazıları bu değişime olumlu yaklaşırken bazıları ise eski sistemle çalışmanın daha kolay olduğunu düşünüyor ve değişime direnç gösteriyor.',
+    question:'Bir lider olarak bu süreçte nasıl bir yaklaşım benimsemelisiniz?',
+    choices:[
+      {letter:'A',text:'Yeni sistemi zorunlu hale getirip hızlı şekilde uygulamak.'},
+      {letter:'B',text:'Değişimin nedenlerini ve faydalarını ekiple paylaşmak.'},
+      {letter:'C',text:'Değişime direnen çalışanları görmezden gelmek.'},
+      {letter:'D',text:'Eski sistemi kullanmaya devam etmek.'}
+    ],
+    feedbacks:{
+      A:{title:'Zorlayıcı Geçiş',summary:'Sistemi kurarsınız ama insanların o sistemi benimsemesini sağlayamazsınız.',tags:['Direnci Artırma'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'"Sadece yapın" demek, çalışanın adaptasyon kaygılarını gidermez. Sistem kullanılır gibi görünse de eski alışkanlıklar arkadan devam eder.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'İnsanların değişime değil, değişimin getirdiği kontrol kaybına ve belirsizliğe direndiğini bilirler.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Zorunlu kılış sürecini aşamalara bölün ve geçiş destek eğitimleri sunun.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Gizli bir "eski sistem daha iyiydi" söylemi başlar ve verimlilik düşer.'}
+      ],note:'Teknik değişimler bir gecede olur, ancak kültürel ve davranışsal değişimler zaman alır.'},
+      B:{title:'Anlam Yaratma ve İletişim ✓',summary:'Değişimin mantığını açıklar, direnci düşürüp katılımı teşvik eder.',tags:['Değişim Yönetimi','İkna'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü Bir Yaklaşım?',text:'Etkili liderler değişimi yönetirken anlam yaratır. Değişimin amacı ve uzun vadeli faydaları açıklandığında insanlar sürece adaptasyon sağlamaya daha istekli olur.'},
+        {icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'"Bu sistem başlarda bizi yavaşlatacak biliyorum, ama 3 ay sonra haftalık 10 saatlik raporlama yükümüzü sıfırlayacak" gibi somut faydalar gösterin.'},
+        {icon:'⚡',type:'warning',title:'Dikkat Edilmesi Gereken',text:'Değişimin başındaki performans düşüşünü (öğrenme eğrisini) normalleştirin ve tolere edin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Değişimin kurbanı değil, parçası olduklarını hisseden ekip daha çabuk adapte olur.'}
+      ],note:'İletişimin olmadığı boşlukları insanlar dedikodu ve korku ile doldurur.'},
+      C:{title:'Direnci Görmezden Gelme',summary:'Direnci görmezden gelmek onu yok etmez, aksine yer altına iter.',tags:['Direnç Yönetimi Eksikliği'],cards:[
+        {icon:'🚫',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Direnen çalışanlar diğerlerinin de motivasyonunu etkileyen birer negatif elçi haline gelebilirler.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Direnci bir tehdit değil, bir veri olarak görürler. Endişelerin kök nedenini dinlerler.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Direnenlerle bire bir görüşüp, çekincelerinin altında yatan zorlukları (ör: sistem bilgisi eksikliği) tespit edin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekip içinde yenilikçiler ve muhafazakarlar olarak kutuplaşma başlar.'}
+      ],note:'Direnç çoğu zaman sadece duyulma ve anlaşılma isteğinin bir formudur.'},
+      D:{title:'Gelişimi Engelleme',summary:'Kısa vadede huzur sağlar, uzun vadede şirketi rekabette geri bırakır.',tags:['Statüko Tuzağı'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Eski sistemde kalmak liderin zorluklarla başa çıkamadığını gösterir. Büyüme ve inovasyon durur.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Rahatlık alanından (comfort zone) çıkma cesareti gösterir ve ekibi de buna yönlendirirler.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Tamamen eski sisteme dönmek yerine, hibrit veya pilot bir uygulama dönemi başlatın.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'"Gerektiğinde itiraz edersek her şeyi iptal ettirebiliriz" algısı oluşur, liderlik otoritesi zayıflar.'}
+      ],note:'Gelişim, belirsizlik denizine adım atmadan gerçekleşmez.'}
+    }
+  },
+  direction2:{
+    badge:'🚀 Yönlendirme',title:'Liderin Rolü: Yön Vermek',
+    subtitle:'Farklı görüşleri toparlayıp net bir eylem planı oluşturma.',competency:'Yönlendirme',
+    scenario:'Ekip üyeleri üzerinde çalıştıkları projede farklı yönlere gitmeye başladı. Her ekip üyesi kendi uzmanlık alanına göre çözüm önerileri sunuyor ancak ekip içinde ortak bir yön oluşmadı. Toplantılar uzun sürüyor ancak kararlar netleşmiyor.',
+    question:'Bir lider olarak nasıl hareket etmelisiniz?',
+    choices:[
+      {letter:'A',text:'Ekibin kendi içinde karar vermesini beklemek.'},
+      {letter:'B',text:'Tüm görüşleri dinledikten sonra net bir yön ve öncelik belirlemek.'},
+      {letter:'C',text:'Kararı üst yönetime bırakmak.'},
+      {letter:'D',text:'Tartışmaları sınırlamak için konuyu kapatmak.'}
+    ],
+    feedbacks:{
+      A:{title:'Karar Felci ve Liderlik Boşluğu',summary:'Demokratik olmak isterken ekibi belirsizliğe sürükler.',tags:['Kararsızlık'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Uzmanların çok olduğu yerde sonsuz tartışma yaşanabilir. Herkes kendi alanını savunduğu için ekip kendi başına bir odak noktası bulamayabilir.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Demokrasi ile liderliği birbirine karıştırmazlar. Fikir toplamak demokratiktir, ancak karar vermek liderin sorumluluğudur.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Tartışmaya bir zaman sınırı koyun ve sürenin sonunda bir karara varılacağını belirtin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekip "patinaj yapıyor" hissine kapılır ve enerjisini kaybeder.'}
+      ],note:'Ortak akıl bulmaya çalışmak değerlidir, ama lider bazen "ortak akıl" oluşmadığında da yön çizmek zorundadır.'},
+      B:{title:'Netlik ve Yön Sağlama ✓',summary:'Görüşleri değerlendirir, belirsizliği ortadan kaldırır.',tags:['Yönlendirme','Kararlılık'],cards:[
+        {icon:'✅',type:'insight',title:'Neden Güçlü Bir Yaklaşım?',text:'Liderliğin temel sorumluluklarından biri yön vermektir. Farklı fikirleri dinlemek önemli olsa da ekiplerin ilerleyebilmesi için net bir yöne ihtiyacı vardır.'},
+        {icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'"Herkesin değerli katkılarını dinledik. Bu aşamada X rotasında ilerleme kararı alıyoruz. Sebebi ise..." diyerek hem kararı hem mantığını açıklayın.'},
+        {icon:'⚡',type:'warning',title:'Dikkat Edilmesi Gereken',text:'Fikri kabul edilmeyenlerin "duyulduklarını" hissetmeleri önemlidir. Neden o fikrin seçilmediğini açıklayın.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Belirsizliğin bitmesi ekibe rahatlama ve ivme kazandırır.'}
+      ],note:'"Hızlı alınmış orta karar, geç kalınmış mükemmel karardan daha iyidir."'},
+      C:{title:'Sorumluluğu Yukarı Taşıma',summary:'Kendi yetki alanınızdaki konuyu başkasına devretmektir.',tags:['Yetki Devri (Yanlış)'],cards:[
+        {icon:'🚫',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Her zor kararı üst yönetime taşımak, liderlik kapasitenizin sorgulanmasına neden olur.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Eskalasyonu sadece kendi yetkilerini aşan konularda kullanırlar.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Eğer gerçekten desteğe ihtiyacınız varsa, üst yönetime sorunu değil, karar önerinizi ve gerekçesini götürün.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekip, kendi yöneticisinin yön belirleme gücünün olmadığını düşünür, saygı azalır.'}
+      ],note:'Lider, bulunduğu seviyedeki yükü ve kararları taşıyabilen kişidir.'},
+      D:{title:'Kararsız Kapatma',summary:'Sorunu çözmez, sadece görünmez kılar.',tags:['Çözümsüzlük'],cards:[
+        {icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Konuyu kapatmak, herkesin kendi bildiğini okumasına veya projenin tamamen durmasına yol açar.'},
+        {icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Zorlu diyaloglardan kaçmaz, onları bir kararla sonlandırırlar.'},
+        {icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Eğer anlık bir tıkanma varsa, "Bu konuyu yarına kadar herkes düşünsün, yarın saat 10:00\'da nihai kararı vereceğiz" deyin.'},
+        {icon:'👥',type:'impact',title:'Takım Etkisi',text:'İlerleyememe hissi ve yönetsel hayal kırıklığı yaşanır.'}
+      ],note:'Çözülmemiş sorunlar ileride kriz olarak geri döner.'}
+    }
+  },
+  time_new1:{
+    badge:'⏱️ Zaman Yönetimi',title:'Önceliklendirme',
+    subtitle:'Zaman yönetimi ve önceliklendirme becerinizi çalıştırır.',competency:'Zaman Yönetimi',
+    scenario:'Yeni bir yönetici olarak ekibiniz 4 farklı proje üzerinde çalışıyor. Üst yönetimden gelen talepler nedeniyle son haftalarda ekip üyeleri sürekli farklı yöneticilerden gelen "acil" işler üzerinde çalışmak zorunda kalıyor. Ekip toplantısında çalışanlardan biri şöyle diyor: "Her şey acil gibi görünüyor. Hangi işin gerçekten öncelikli olduğunu anlamakta zorlanıyoruz." Bu durum ekipte stres yaratmaya ve bazı işlerin gecikmesine neden olmaya başladı.',
+    question:'Bir yönetici olarak bu durumda nasıl hareket edersiniz?',
+    choices:[
+      {letter:'A',text:'Ekibin tüm işleri aynı anda yürütmesini beklersiniz.'},
+      {letter:'B',text:'Projeleri stratejik önem ve teslim tarihine göre önceliklendirirsiniz.'},
+      {letter:'C',text:'Her ekip üyesinin kendi önceliğini belirlemesine izin verirsiniz.'},
+      {letter:'D',text:'Üst yönetimden gelen tüm işleri diğer işlerin önüne koyarsınız.'}
+    ],
+    feedbacks:{
+      A:{title:'Tükenmişlik Riski',summary:'Her şeyin acil olduğu bir ortamda hiçbir şey tam anlamıyla yapılamaz.',tags:['Odak Kaybı','Stres'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Çoklu görev verimliliği düşürür. Ekibe her işi aynı anda yapmasını söylemek, stres seviyesini artırır ve kalite sorunlarına yol açar.'},{icon:'💡',type:'insight',title:'Liderler Ne Yapar?',text:'Liderin en önemli görevlerinden biri, ekibin üzerindeki yükü filtrelemek ve net odak sağlamaktır.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Tüm işleri masaya yatırın ve "Şu an en çok değer üretecek tek şey nedir?" sorusunu sorun.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Sürekli kriz modunda çalışan ekipler tükenmişlik (burnout) yaşar.'}],note:'Her şeyi aynı anda yapmaya çalışmak, hiçbir şeyi tam yapamamanın en kesin yoludur.'},
+      B:{title:'Stratejik Önceliklendirme ✓',summary:'İşleri düzene sokar, eforun doğru yere yönlendirilmesini sağlar.',tags:['Odaklanma','Zaman Yönetimi'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Etkili zaman yönetimi sadece hızlı çalışmak değil, doğru işe odaklanmaktır. Net öncelikler belirlemek ekibin enerjisini maksimum verimle kullanmasını sağlar.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'Eisenhower Matrisi kullanarak projeleri sınıflandırın ve ekiple şeffafça paylaşın.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Önceliklendirme yaptıktan sonra bazı işlere "Hayır" demeyi göze almalısınız.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Belirsizlik stresi azalır, iş tatmini artar.'}],note:'"Öncelik" kelimesi aslında tekil bir kavramdır. Aynı anda birden fazla birinci öncelik olamaz.'},
+      C:{title:'Sorumluluğu Devretmek',summary:'Özerklik vermek iyidir ancak kaos ortamında yönlendirme eksikliği yaratır.',tags:['Liderlik Boşluğu'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Büyük resme hakim olmayan çalışanlar, şirketin stratejik hedefleri yerine kendi gördükleri işlere odaklanır.'},{icon:'💡',type:'insight',title:'Liderler Ne Yapar?',text:'Hedefleri belirler, nasıl ulaşılacağı konusunda ekibe özerklik tanırlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Çerçeveyi siz çizin, alt görevlerin önceliklendirmesinde onlardan fikir alın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Herkesin farklı yöne çektiği bir ekipte senkronizasyon kaybolur.'}],note:'Önceliklendirmeyi devretmek, liderliğin en temel işlevinden kaçmaktır.'},
+      D:{title:'Reaktif Yönetim',summary:'Sürekli yön değiştirmek projelerin bitirilmesini engeller.',tags:['Reaktif Liderlik'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Üst yönetimden gelen her işi otomatik en öne koymak, diğer projelerin asla tamamlanmamasına neden olur.'},{icon:'💡',type:'insight',title:'Liderler Ne Yapar?',text:'Gelen taleplerin aciliyetini sorgular ve gerekirse üst yönetimle müzakere ederler.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Üst yönetime "Bu yeni işi alırsak X projesi gecikecek, onaylıyor musunuz?" diye sorun.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Sürekli yarıda kesilen işler ekibin "başarma" hissini elinden alır.'}],note:'Acil olan her zaman önemli değildir; önemli olan da her zaman acil değildir.'}
+    }
+  },
+  collab_new1:{
+    badge:'🤝 İş Birliği',title:'Departmanlar Arası İş Birliği',
+    subtitle:'Ortak hedef belirleme ve ekipler arası uyum.',competency:'İş Birliği',
+    scenario:'Şirketinizde yeni bir dijital ürün geliştirme projesi başlatıldı. Projede teknoloji, pazarlama ve operasyon ekipleri birlikte çalışıyor. Ancak ilk birkaç toplantıdan sonra ekipler arasında bazı gerginlikler oluşmaya başladı. Teknoloji ekibi ürünün teknik olarak daha güçlü olması gerektiğini savunurken, pazarlama ekibi ürünün hızlı şekilde piyasaya çıkmasının daha önemli olduğunu düşünüyor. Toplantılar giderek tartışmaya dönüşmeye başladı ve ekipler kendi bakış açılarını savunmaya odaklanıyor.',
+    question:'Bu durumu nasıl yönetirsiniz?',
+    choices:[
+      {letter:'A',text:'Her departmanın kendi yaklaşımını uygulamasına izin verirsiniz.'},
+      {letter:'B',text:'Tüm ekipleri ortak proje hedefleri etrafında yeniden hizalamaya çalışırsınız.'},
+      {letter:'C',text:'Kararı tek başınıza verirsiniz.'},
+      {letter:'D',text:'Tartışmayı durdurmak için projeyi geçici olarak durdurursunuz.'}
+    ],
+    feedbacks:{
+      A:{title:'Silo Yaklaşımı',summary:'Ekipler kendi bildiğini okur, entegre bir ürün çıkmaz.',tags:['Uyumsuzluk'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Herkesin kendi doğrusunu yaptığı bir proje parçalanır ve başarısız olur.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Ortak bir zeminde buluşmayı zorlarlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Tarafları bir araya getirip ortak müşteri beklentilerini masaya yatırın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekipler arası rekabet artar ve suçlamalar başlar.'}],note:'Takımlar arası sınırlar, silolara dönüşmemelidir.'},
+      B:{title:'Ortak Hedefte Hizalama ✓',summary:'Farklı bakış açılarını bastırmaz, ortak bir amaç için bütünleştirir.',tags:['İş Birliği','Sinerji'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'İş birliği ancak ortak hedef net olduğunda mümkün olur. Liderlerin görevi farklı uzmanlıkları ortak amaca hizalamaktır.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'"Bu ürünün temel başarı kriteri nedir?" sorusuyla tüm ekipleri ortak hedef üzerinde anlaştırın.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Karşıt görüşlerin ikisinin de haklı payı olabileceğini unutmayın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ortak hedefi benimseyen ekipler, savunmacı moddan iş birliği moduna geçer.'}],note:'Gerçek iş birliği taviz vermek değil, yeni bir ortak çözüm (sentez) üretmektir.'},
+      C:{title:'Otoriter Karar',summary:'Kısa vadede çözer ancak ekiplerin sahiplenme hissini yok eder.',tags:['Bağlılık Düşüşü'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Tek taraflı karar almak, uzmanların motivasyonunu kırar ve pasif direniş yaratır.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Ortak karar almayı sağlayan fasilitatörlerdir.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Verileri masaya koyun ve "Sizce en mantıklı adım hangisi?" diye sorun.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekipler sorumluluğu size atar ve sahiplenmez.'}],note:'Dikta edilen hedefler geçici itaate yol açar, gönüllü bağlılığa değil.'},
+      D:{title:'Sorundan Kaçınma',summary:'Çatışmayı dondurur ama asla çözmez.',tags:['Erteleme'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Durmak maliyet yaratır ve geri dönüldüğünde tartışma aynı yerden devam eder.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Zorlu tartışmaları yönetir, onlardan kaçmazlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Projeyi durdurmak yerine toplantı kurallarını yeniden belirleyin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Lidere olan inanç zayıflar.'}],note:'Çatışma kötü değildir, kötü olan yönetilemeyen çatışmadır.'}
+    }
+  },
+  prob_new1:{
+    badge:'🔍 Problem Çözme',title:'Belirti mi, Kök Neden mi?',
+    subtitle:'Kök neden analizi ve sistematik problem çözme.',competency:'Problem Çözme',
+    scenario:'Bir müşteri destek ekibini yönetiyorsunuz. Son aylarda müşteri şikayetleri belirgin şekilde artmaya başladı. Üst yönetim bu durumdan rahatsız ve hızlı bir çözüm bekliyor. İlk incelemenizde ekip üyelerinin yoğun çalıştığını ve çağrı sayısının arttığını fark ediyorsunuz. Bazı yöneticiler sorunun çalışanların performansı olduğunu düşünüyor ve daha sıkı performans takibi yapılmasını öneriyor. Ancak siz problemin arkasında başka faktörler olabileceğinden şüpheleniyorsunuz.',
+    question:'Nasıl bir yaklaşım sergilersiniz?',
+    choices:[
+      {letter:'A',text:'Çalışan performansını artırmak için daha sıkı hedefler koyarsınız.'},
+      {letter:'B',text:'Müşteri şikayetlerinin detaylı verilerini analiz ederek kök nedeni anlamaya çalışırsınız.'},
+      {letter:'C',text:'Ekibe daha fazla baskı yaparak şikayetlerin hızlıca azaltılmasını istersiniz.'},
+      {letter:'D',text:'Sorunun geçici olduğunu düşünerek beklemeyi tercih edersiniz.'}
+    ],
+    feedbacks:{
+      A:{title:'Semptoma Müdahale',summary:'Gerçek sorunu kaçırıp ekibi cezalandırır.',tags:['Yanılgı'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Eğer sorun üründen kaynaklanıyorsa, çalışana hedef koymak sadece tükenmişlik yaratır.'},{icon:'💡',type:'insight',title:'Liderler Ne Yapar?',text:'Suçlamak yerine sistemdeki bozuklukları ararlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Önce şikayetlerin hangi konularda yoğunlaştığına bakın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Adaletsizlik hissi başlar ve yetenekler kaybedilir.'}],note:'Ateşi olan hastaya sadece ağrı kesici vermek, enfeksiyonu iyileştirmez.'},
+      B:{title:'Kök Neden Analizi ✓',summary:'Duygulara veya varsayımlara değil, veriye dayanır.',tags:['Analitik Düşünme'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Etkili problem çözme semptomları değil kök nedeni anlamayı gerektirir. Belki de son yapılan bir güncelleme şikayetleri tetikledi.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'"5 Neden" (5 Whys) tekniğini kullanarak şikayet loglarını detaylıca inceleyin.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Üst yönetime bu analizi yaparken geçecek süre için bilgi vermelisiniz.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Liderin ekibi asılsız suçlamalardan koruduğu görülür ve güven artar.'}],note:'"Problem iyi tanımlandığında, zaten yarı yarıya çözülmüş demektir."'},
+      C:{title:'Performans Baskısı',summary:'Baskı geçici sonuç verebilir ama kırılmaya yol açar.',tags:['Toksik Baskı'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Baskı ile çalışanlar çağrıları hızlıca kapatır ancak müşteri memnuniyeti daha da düşer.'},{icon:'💡',type:'insight',title:'Liderler Ne Yapar?',text:'Sorunları ekibe yüklemez, onlarla birlikte engelleri kaldırırlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Ekibe "Şu an en çok hangi konularda zorlanıyorsunuz?" diye sorun.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Kalite düşer, gizli hatalar artar.'}],note:'Verimliliği artırmak ile insanları daha hızlı koşturmak farklı şeylerdir.'},
+      D:{title:'Sorunu Görmezden Gelme',summary:'Verisiz varsayımlar krize dönüşür.',tags:['Kaçınma'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Umut bir strateji değildir. Şikayetler itibar kaybına neden oluyorsa müdahale şarttır.'},{icon:'💡',type:'insight',title:'Liderler Ne Yapar?',text:'Anomali tespit ettiklerinde derhal proaktif davranırlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Geçici olsa bile arkasında yatan eğilimi araştırın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Takım kendini başıboş hisseder.'}],note:'Problem çözmenin ilk kuralı, problemi inkar etmemektir.'}
+    }
+  },
+  dec_new1:{
+    badge:'📈 Karar Verme',title:'Eksik Bilgiyle Karar Vermek',
+    subtitle:'Belirsizlik altında optimum veriyi toplayıp karar alma.',competency:'Karar Verme',
+    scenario:'Bir ürün geliştirme projesini yönetiyorsunuz. Ekip, yeni geliştirilen bir özelliğin lansmana hazır olduğunu düşünüyor. Ancak kalite ekibi bazı küçük teknik risklerin hâlâ tam test edilmediğini söylüyor. Pazarlama ekibi ise lansman tarihinin ertelenmesinin müşteri beklentilerini olumsuz etkileyeceğini belirtiyor. Elinizde tam veri yok ancak kısa sürede karar vermeniz gerekiyor.',
+    question:'Nasıl bir yol izlersiniz?',
+    choices:[
+      {letter:'A',text:'Pazarlama planını değiştirmemek için ürünü planlanan tarihte piyasaya sürersiniz.'},
+      {letter:'B',text:'Eksik riskleri hızlıca analiz edip karar için gerekli minimum veriyi toplarsınız.'},
+      {letter:'C',text:'Kararı tamamen teknik ekibe bırakırsınız.'},
+      {letter:'D',text:'Lansmanı süresiz olarak ertelersiniz.'}
+    ],
+    feedbacks:{
+      A:{title:'Riskli Acelecilik',summary:'Tarih kurtarılır ancak itibar riske atılır.',tags:['Fehri Karar'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Eğer küçük denen riskler sistemin çökmesine neden olursa maliyet çok daha büyük olur.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Tarih baskısına rağmen minimum kalite standardından ödün vermezler.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Riskleri kademelendirin, hangi hataların kabul edilebilir olduğuna karar verin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Kalite ekibi dikkate alınmadığını düşünerek motivasyon kaybeder.'}],note:'Kusurlu bir lansmanı düzeltmek, geç bir lansmanı açıklamaktan daha zordur.'},
+      B:{title:'Optimum Veriyle Karar Alma ✓',summary:'Süreci felç etmeden belirsizliği yönetilebilir hale getirir.',tags:['Veri Odaklılık','Çeviklik'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Mükemmel veriyi beklemek projeyi durdurur. Lider, karar alabilmek için "yeterli/minimum" bilgi seviyesini belirler.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'"En kötü senaryo nedir?" ve "Bu riski 24 saatte nasıl test ederiz?" sorularıyla harekete geçin.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Kararınızı paydaşlarla şeffaf bir iletişim kurarak aktarın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekip hem hızlı hem güvenli hareket edildiğini görerek rahatlar.'}],note:'%70 bilgiyle karar almak, %100 bilgiyi beklerken fırsatı kaçırmaktan iyidir.'},
+      C:{title:'Sorumluluktan Kaçınma',summary:'Görevi uzmanlara iter ama büyük resmin yönetimini bırakır.',tags:['Yetki Karmaşası'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Teknik ekip işin pazarlama ve müşteri boyutunu göremeyebilir. Karar tüm boyutları içermelidir.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Bilgiyi ekipten alır, ancak entegre karar alma yükünü kendileri taşır.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Ekipleri bir araya getirip ticari ve teknik dengede karar verin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekipler arası çatışma çıkabilir.'}],note:'Karar verme yükü, liderliğin bedelidir.'},
+      D:{title:'Karar Felci / Aşırı Tedbir',summary:'Tüm riskleri sıfırlamaya çalışırken fırsatı tamamen yok eder.',tags:['Riskten Aşırı Kaçınma'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Süresiz erteleme hem şirketin stratejik ivmesini durdurur hem de müşteri güvenini kırar.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Hesaplanmış riskler alırlar, riskin sıfır olmasını beklemezler.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Lansmanı süresiz yerine 2 gün erteleyip odaklı bir kriz testi yapın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Ekibin "bu ürün hiç çıkmayacak" algısına kapılmasına yol açar.'}],note:'Hiçbir proje %100 risksiz yayınlanamaz.'}
+    }
+  },
+  dir_new1:{
+    badge:'🚀 Yönlendirme',title:'Belirsizlikte Yön Vermek',
+    subtitle:'Ekiplere netlik kazandırma ve öncelik belirleme.',competency:'Yönlendirme',
+    scenario:'Yeni bir projede ekip üyeleri farklı çözüm yolları üzerinde çalışmaya başladı. Her ekip üyesi kendi uzmanlık alanına göre farklı bir yaklaşım öneriyor. Ancak toplantılar ilerledikçe ekip içinde net bir yön oluşmadığını fark ediyorsunuz. Bazı çalışanlar neyin öncelikli olduğunu anlamakta zorlandıklarını söylüyor. Tartışmalar devam ediyor ancak ilerleme sınırlı.',
+    question:'Nasıl hareket edersiniz?',
+    choices:[
+      {letter:'A',text:'Ekibin kendi içinde bir çözüm bulmasını beklersiniz.'},
+      {letter:'B',text:'Farklı görüşleri dinledikten sonra proje için net bir yön ve öncelik belirlersiniz.'},
+      {letter:'C',text:'Tartışmaların daha uzun sürmesine izin verirsiniz.'},
+      {letter:'D',text:'Kararı üst yönetime bırakırsınız.'}
+    ],
+    feedbacks:{
+      A:{title:'Liderlik Boşluğu',summary:'Ekibi çıkmaza sokar, belirsizliği artırır.',tags:['Kararsızlık'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Uzmanların çok olduğu yerde sonsuz tartışma yaşanabilir. Yönlendirici olmadan ortak bir zemin bulunamaz.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Ortak akıl oluşmadığında kararlılıkla rotayı çizerler.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Bir zaman kısıtı koyup, bu sürede karar alınacağını ilan edin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'İlerleyememe hissi motivasyonu tüketir.'}],note:'Demokrasi fikirleri toplarken iyidir, karar verirken değil.'},
+      B:{title:'Netlik ve Yön Sağlama ✓',summary:'Görüşleri birleştirir ve eyleme dönüşümü başlatır.',tags:['Odak','Yönlendirme'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Yönlendirme liderliğin temel rollerinden biridir. Ekiplerin ilerleyebilmesi için belirsizliği ortadan kaldırmanız şarttır.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'Görüşleri özetleyin ve "Şu sebeplerden dolayı A yolunu seçiyoruz, hedefimiz budur" diyerek yolu netleştirin.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Fikri seçilmeyen kişilerin katkılarının neden değerli olduğunu vurgulamayı unutmayın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Belirsizliğin bitmesi ekibe rahatlama ve hız kazandırır.'}],note:'Net bir yön, mükemmel ama kararsız bir bekleyişten her zaman üstündür.'},
+      C:{title:'Karar Felci',summary:'Tartışmaların uzaması üretkenliği öldürür.',tags:['Analiz Felci'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Fazla tartışmak bir noktadan sonra yeni değer üretmez, sadece aynı fikirlerin tekrarını yaratır.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Tartışmaları verimli olduğu noktada sonlandırmayı bilirler.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Toplantı başlarken ne zaman ve nasıl karar alınacağını deklare edin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Enerji kaybı ve toplantı yorgunluğu oluşur.'}],note:'Sonsuz diyalog eylemin düşmanıdır.'},
+      D:{title:'Yetki Devri Hatası',summary:'Kendi yönetmeniz gereken konuyu yukarı atar.',tags:['Sorumluluktan Kaçınma'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Kendi proje sınırlarınız içindeki bir kararı yönetime bırakmak, yetki kapasitenizi sorgulatır.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Yalnızca kendi yetkilerini aşan konularda eskalasyon yaparlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Üst yönetime kendi kararınızı ve gerekçenizi bilgi olarak sunun.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Liderin vizyonuna olan güven azalır.'}],note:'Lider, masasına gelen zorlukları sahiplenen kişidir.'}
+    }
+  },
+  esc_new1:{
+    badge:'⚡ Eskalasyon',title:'Geç Eskalasyon Riski',
+    subtitle:'Riskleri erken aşamada belirleyip doğru paydaşlara iletme.',competency:'Eskalasyon Yönetimi',
+    scenario:'Bir teknoloji projesini yönetiyorsunuz. Son iki haftadır ekip kritik bir teknik sorun üzerinde çalışıyor ancak çözüm henüz bulunamadı. Sorun çözülmezse proje teslim tarihi risk altına girebilir. Ekip üyeleri sorunu çözmeye çalışmaya devam etmek istiyor ancak siz zamanın hızla ilerlediğini fark ediyorsunuz. Üst yönetim projeyi yakından takip ediyor ancak henüz bu teknik sorundan haberdar değil.',
+    question:'Nasıl bir yaklaşım sergilersiniz?',
+    choices:[
+      {letter:'A',text:'Ekibin sorunu çözmesini beklemeye devam edersiniz.'},
+      {letter:'B',text:'Mevcut durumu ve olası riskleri üst yönetime açık şekilde iletirsiniz.'},
+      {letter:'C',text:'Sorunun küçük olduğunu varsayarsınız.'},
+      {letter:'D',text:'Sorunu başka bir ekipten gizlice çözmeye çalışırsınız.'}
+    ],
+    feedbacks:{
+      A:{title:'Geç Eskalasyon Riski',summary:'Seçenekleri tüketir, kriz anında yönetimi hazırlıksız yakalar.',tags:['Büyük Risk'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Zaman ilerledikçe alternatif B planı oluşturma fırsatı kaybolur. Son gün söylenen sorunlar paniğe yol açar.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Kötü haberleri en hızlı şekilde yukarı taşırlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Ekibe bir süre kısıtı verin (örn. 2 gün) ve çözülemezse eskalasyon yapacağınızı belirtin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Proje sonunda stres ve tükenmişlik yaşanır.'}],note:'Kötü haberler şarap gibi zamanla yıllanmaz, sirkeye döner.'},
+      B:{title:'Şeffaf ve Zamanında Eskalasyon ✓',summary:'Gerçekçi tabloyu paylaşarak sürprizleri önler, destek sağlar.',tags:['Proaktif Liderlik','Şeffaflık'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Etkili eskalasyon problemi erken aşamada görünür hale getirmektir. Bu durum yönetimin beklentilerini ayarlamasını ve ek kaynak ayırmasını sağlar.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'Sorunu tek başına değil, olası çözüm önerilerinizle veya ihtiyaç duyduğunuz destekle birlikte iletin.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Ekibin çabasını küçümsemeden, şeffaf bir dille durumu özetleyin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Liderin durumu üst yönetime taşıyıp destek bulması, ekibin güvenini artırır.'}],note:'Eskalasyon bir zayıflık göstergesi değil, profesyonel risk yönetimidir.'},
+      C:{title:'Riski Küçümseme',summary:'Tehlikeyi inkar ederek problemi krize çevirir.',tags:['İnkar'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Proje teslim tarihini etkileyecek bir konuyu küçümsemek, profesyonel körlüktür.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Kırmızı bayrakları görür ve hemen incelerler.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Risk matrisi üzerinden durumun ciddiyetini analitik olarak değerlendirin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Durumun ciddiye alınmadığını gören ekip paniğe kapılabilir.'}],note:'Görmezden gelinen sorunlar büyüyerek geri döner.'},
+      D:{title:'Etik ve Şeffaflık İhlali',summary:'Gizli operasyonlar güveni geri dönülmez şekilde zedeler.',tags:['Güven Kaybı'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Gizli çözümler şeffaflık kültürünü yıkar. Başka bir ekipten desteksiz veya izinsiz yardım almak iç süreçleri bozar.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Her şeyi açık, meşru yollardan şeffaflıkla yönetirler.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Diğer ekibin yöneticisi ve üst yönetimle resmi bir destek mekanizması kurun.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Kendi ekibinizde "bize güvenmiyor ve arkamızdan iş çeviriyor" hissi doğar.'}],note:'Güven yıllarca inşa edilir, bir saniyelik gizlilikle yıkılır.'}
+    }
+  },
+  coach_new1:{
+    badge:'💬 Koçluk',title:'Çözümü Vermek mi, Bulmasını Sağlamak mı?',
+    subtitle:'Çalışanların kendi çözümlerini bulmalarını kolaylaştırma.',competency:'Koçluk ve Gelişim',
+    scenario:'Ekibinizde çalışan Mehmet yeni bir müşteri projesinde zorlanıyor. Proje planını oluştururken bazı kritik adımları atladığını fark ediyorsunuz. Mehmet size gelip şöyle diyor: "Bu projeyi nasıl daha iyi planlayabilirim? Nereden başlamam gerektiğini tam bilemiyorum." Projenin doğru ilerlemesi önemli ancak aynı zamanda Mehmet’in proje yönetimi becerilerini geliştirmesini de istiyorsunuz.',
+    question:'Nasıl bir tepki verirsiniz?',
+    choices:[
+      {letter:'A',text:'Mehmet’e proje planını nasıl yapması gerektiğini detaylı şekilde anlatırsınız.'},
+      {letter:'B',text:'Mehmet’e projeyi nasıl planlamayı düşündüğünü sorar ve birlikte düşünmesini sağlarsınız.'},
+      {letter:'C',text:'Projeyi kendiniz yeniden planlarsınız.'},
+      {letter:'D',text:'Daha deneyimli bir çalışanı görevlendirirsiniz.'}
+    ],
+    feedbacks:{
+      A:{title:'Çözümü Dikte Etme',summary:'Kısa vadede işi çözer, uzun vadede bağımlılık yaratır.',tags:['Gelişim Fırsatı Kaybı'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Sürekli yanıtı verirseniz, çalışan bir sonraki zorlukta yine size gelecektir.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Çalışana balık vermek yerine, olta kullanmayı öğretirler.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Bir taslak hazırlamasını ve sadece üzerine konuşmayı teklif edin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Çalışanın kendi problem çözme özgüveni gelişmez.'}],note:'Her verdiğiniz hazır cevap, ekibinizin gelişim potansiyelinden çaldığınız bir andır.'},
+      B:{title:'Yönlendirici Koçluk ✓',summary:'Çalışanı düşünmeye teşvik eder, kapasitesini artırır.',tags:['Koçluk Modeli','Gelişim'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Koçluk yaklaşımında liderler çözümü doğrudan vermez; çalışanın kendi çözümünü geliştirmesini sağlar. Bu sayede öğrenme kalıcı olur.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'"Sence projenin en büyük riski nerede?" veya "İlk adımın ne olmalı?" gibi güçlü açık uçlu sorular sorun.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Eğer çalışanın gerçekten hiç bilgisi yoksa (yeni başlayan), koçluk yerine önce mentorluk/eğitim gerekebilir.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Yetkinlikleri artan ekip üyeleri daha fazla inisiyatif alır.'}],note:'Güçlü liderlik doğru cevapları vermek değil, doğru soruları sormaktır.'},
+      C:{title:'Mikro Yönetim / Delegasyon Eksikliği',summary:'Kendi iş yükünüzü artırır, çalışanın motivasyonunu kırar.',tags:['Mikro Yönetim'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'İşi geri almak "Sana güvenmiyorum ve bunu yapamazsın" demenin eylemsel halidir.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Hata yapma riskine rağmen çalışanın öğrenmesine alan açarlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Planı kendiniz yapmak yerine ondan bir revizyon isteyin ve birlikte inceleyin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Çalışan "Nasılsa benim yerime yapıyorlar" zihniyetine girebilir.'}],note:'Lider, işi yapan değil işi yöneten kişidir.'},
+      D:{title:'Gelişim Fırsatını Kaçırma',summary:'Sorunu başkasına yıkarak gelişimi engeller.',tags:['Kaçınma'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Deneyimliyi atamak kaliteyi korur ancak yetenek havuzunuzu genişletmez.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Deneyimli olanı projeyi devralması için değil, Mehmet\'e mentorluk yapması için atarlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Mehmet ve deneyimli çalışanı "eşleştirin" (buddy sistemi).'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Mehmet kenara itilmiş hisseder, motivasyonu dibe vurur.'}],note:'Eğer ekibinizi zor görevlerle geliştirmezseniz, her zaman yetenek eksikliği yaşarsınız.'}
+    }
+  },
+  fb_new1:{
+    badge:'🗣️ Zor Geri Bildirim',title:'Motivasyon ve Hatalar',
+    subtitle:'Motivasyonu kırmadan yapıcı ve net geri bildirim verme.',competency:'Zor Geri Bildirim',
+    scenario:'Ekibinizde çalışan Deniz son aylarda hazırladığı raporlarda bazı hatalar yapmaya başladı. Daha önce oldukça titiz çalışan biri olduğu için bu durum dikkat çekiyor. Hatalar henüz büyük bir sorun yaratmadı ancak devam ederse proje kalitesini etkileyebilir. Deniz oldukça motive bir çalışan ve bu konuyu dile getirirken motivasyonunu zedelemek istemiyorsunuz.',
+    question:'Bu durumu nasıl yönetirsiniz?',
+    choices:[
+      {letter:'A',text:'Hatayı görmezden gelirsiniz.'},
+      {letter:'B',text:'Deniz ile bire bir görüşme yaparak gözlemlediğiniz durumu açık ve yapıcı bir şekilde paylaşırsınız.'},
+      {letter:'C',text:'Toplantıda konuyu genel bir şekilde dile getirirsiniz.'},
+      {letter:'D',text:'Deniz’e daha dikkatli olması gerektiğini söylersiniz.'}
+    ],
+    feedbacks:{
+      A:{title:'Sorundan Kaçınma',summary:'Motivasyonu korumak adına kalite standartlarını feda eder.',tags:['Kaçınma'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'İyi çalışanların da hata körlüğü yaşaması mümkündür. Görmezden gelmek hatanın normalleşmesine yol açar.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Kalite ve şefkati aynı anda sunarlar (Radical Candor).'},{icon:'🔄',type:'action',title:'Alternatif',text:'Hatalar küçükken konuşmak, büyük bir krize dönüşmesini engeller.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Diğer takım üyeleri kalite standartlarının esnediğini düşünebilir.'}],note:'Zor bir konuşmadan kaçınmak çalışanı korumaz, onu daha büyük hatalara terk eder.'},
+      B:{title:'Yapıcı ve Doğrudan Geri Bildirim ✓',summary:'Empati kurarak, davranışı hedefe alır.',tags:['Radikal Açıklık','Empati'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Etkili geri bildirim spesifik, zamanında ve bire bir verilmelidir. Geçmişteki başarısını referans alıp değişimi sormak savunmacılığı kırar.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'"Eskiden raporların çok daha hatasızdı. Son dönemde bazı tutarsızlıklar görüyorum, iş yükün mü arttı yoksa başka bir şey mi var?" diye sorun.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Niyetiniz yargılamak değil, anormalliği anlamak olmalıdır.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Bireye değer verildiği ve hataların şefkatle çözüldüğü kültürü yerleştirir.'}],note:'"Geri bildirim, şampiyonların kahvaltısıdır."'},
+      C:{title:'Dolaylı / Pasif Agresif Yaklaşım',summary:'Muhatabı hedeflemez ama tüm ekibi tedirgin eder.',tags:['Etkisiz İletişim'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Genel konuşmalar, hedef kişinin mesajı üzerine almamasına neden olabilir. Üstelik hata yapmayan diğer kişileri boş yere gerer.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Övgüyü kalabalıkta, eleştiriyi yalnızken yaparlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Davranış kimdeyse sadece onunla kapalı kapılar ardında konuşun.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Toksik bir iletişim ortamı hissi oluşur.'}],note:'Bir kişiye söylemeniz gerekeni herkese söylüyorsanız, liderlik yapmıyorsunuz demektir.'},
+      D:{title:'Yüzeysel Uyarı',summary:'Sorunun kaynağını çözmez, belirsiz bir talimat verir.',tags:['Yüzeysellik'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'"Daha dikkatli ol" demek bir aksiyon belirtmez. Deniz zaten dikkatli olduğunu düşünebilir.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Davranış odaklı spesifik veri sunarlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'"Şu sayfalardaki veri tutarsızlıkları dikkatimi çekti" şeklinde somut veri ile gidin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Somut olmayan eleştiriler yöneticinin keyfi davrandığı hissini yaratır.'}],note:'Eleştiri spesifik değilse, sadece şikayetten ibarettir.'}
+    }
+  },
+  time_new2:{
+    badge:'⏱️ Zaman Yönetimi',title:'Yönetici Olarak Zaman Kullanımı',
+    subtitle:'Toplantı yönetimi ve stratejik odak yaratma yetkinliğini çalıştırır.',competency:'Zaman Yönetimi',
+    scenario:'Yeni yönetici olduktan sonra gününüzün büyük bölümünü toplantılarla geçiriyorsunuz. Gün sonunda stratejik konular üzerinde çalışacak zamanınız kalmadığını fark ediyorsunuz. Ekip üyeleri ise bazı kararların geciktiğini söylüyor.',
+    question:'Bir yönetici olarak bu durumda nasıl hareket edersiniz?',
+    choices:[
+      {letter:'A',text:'Tüm toplantılara katılmaya devam edersiniz.'},
+      {letter:'B',text:'Toplantıların gerçekten gerekli olup olmadığını gözden geçirirsiniz.'},
+      {letter:'C',text:'Daha uzun mesai yaparak işleri tamamlamaya çalışırsınız.'},
+      {letter:'D',text:'Stratejik işleri hafta sonuna bırakırsınız.'}
+    ],
+    feedbacks:{
+      A:{title:'Mevcut Durumu Koruma (Statüko)',summary:'Toplantı yoğunluğu karar alma süreçlerini ve stratejik düşünmeyi engeller.',tags:['Verimsizlik','Odak Kaybı'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Toplantılara katılmak "çalışmak" gibi hissettirse de asıl önemli kararların alınmasını engeller.'},{icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Liderler takvimlerini acımasızca korur, değer katmadıkları toplantıları reddederler.'},{icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Toplantılarınızı kategorize edin ve mevcudiyetinizin zorunlu olmadığı toplantılardan çıkın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Geciken kararlar ekibin ilerleyişini durdurur ve hayal kırıklığı yaratır.'}],note:'Hareket halinde olmak her zaman ilerlemek anlamına gelmez.'},
+      B:{title:'Bilinçli Zaman Yönetimi ✓',summary:'Gereksiz toplantıları eleyerek stratejik düşünme alanı açar.',tags:['Zaman Optimizasyonu','Önceliklendirme'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü Bir Yaklaşım?',text:'Etkili liderler zamanlarını bilinçli şekilde yönetir. Her toplantı gerekli değildir. Gereksiz toplantıları azaltmak ve odak zamanı yaratmak yöneticilerin stratejik düşünmesine imkan sağlar.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'Toplantılara "Sadece bilgi mi verilecek, karar mı alınacak?" filtresi uygulayın. Bilgi paylaşımı olanları e-postaya çevirin.'},{icon:'⚡',type:'warning',title:'Dikkat Edilmesi Gereken',text:'Toplantıları azaltırken ekiple kurduğunuz iletişim bağlarını koparmamaya dikkat edin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Kararların zamanında alınması ekibin hızını ve operasyonel motivasyonunu artırır.'}],note:'Liderin zamanı ekibin ve projenin en değerli kaynağıdır.'},
+      C:{title:'Kısa Vadeli Çözüm / Tükenmişlik',summary:'Semptomu çözer ama kök nedeni düzeltmez.',tags:['Tükenmişlik Riski'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Sürekli uzun mesai yapmak kişisel enerjinizi tüketir ve sürdürülebilir bir yönetim stratejisi değildir.'},{icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Daha fazla çalışarak değil, daha zekice (önceliklendirerek) çalışarak değer üretirler.'},{icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Çalışma saatlerini uzatmak yerine gün içindeki verimsiz saatleri tespit edip iyileştirin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Liderin sürekli mesai yapması, ekipte de sessiz bir "mesai zorunluluğu" baskısı oluşturur.'}],note:'Zaman sınırları esnek olan işler, her zaman gereğinden fazla zaman alır (Parkinson Yasası).'},
+      D:{title:'Sınır İhlali ve Erteleme',summary:'Stratejik işleri zihnin en yorgun olduğu zamana bırakır.',tags:['İş-Yaşam Dengesi'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı Kalabilir?',text:'Stratejik kararlar taze ve odaklanmış bir zihin gerektirir. Hafta sonu dinlenme zamanından çalmak uzun vadede vizyon kaybı yaratır.'},{icon:'💡',type:'insight',title:'Etkili Liderler Ne Yapar?',text:'Hafta sonunu yenilenmeye ayırırlar, stratejik işleri hafta içi en verimli saatlerine koyarlar.'},{icon:'🔄',type:'action',title:'Alternatif Davranış',text:'Takviminize haftada 2 kez 90 dakikalık kesintisiz "Odak Blokları" ekleyin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Liderin hafta sonu çalışıp e-posta atması ekibin dinlenme hakkına saygı duymadığı hissi yaratır.'}],note:'Dinlenmeyen liderler sadece operasyonel kalır, stratejik liderliğe yükselemez.'}
+    }
+  },
+  time_new4:{
+    badge:'⏱️ Zaman Yönetimi',title:'Sürekli Kesintiler',
+    subtitle:'Odak süresini koruma ve kesintileri yönetme yetkinliği.',competency:'Zaman Yönetimi',
+    scenario:'Çalışma gününüz boyunca ekip üyeleri sık sık size kısa sorular sormak için geliyor. Bu sorular genellikle küçük kararlarla ilgili olsa da gün içinde sürekli bölünmenize neden oluyor. Gün sonunda planladığınız önemli işleri tamamlayamadığınızı fark ediyorsunuz.',
+    question:'Bu durumu nasıl yönetirsiniz?',
+    choices:[
+      {letter:'A',text:'Soruları anında cevaplamaya devam edersiniz.'},
+      {letter:'B',text:'Ekip için belirli "soru saatleri" veya kısa danışma toplantıları planlarsınız.'},
+      {letter:'C',text:'Soruların çoğunu görmezden gelirsiniz.'},
+      {letter:'D',text:'Tüm kararları yazılı olarak iletmelerini istersiniz.'}
+    ],
+    feedbacks:{
+      A:{title:'Reaktif Çalışma Döngüsü',summary:'Ekibe anlık destek sağlar ancak yöneticinin kendi üretkenliğini yok eder.',tags:['Odak Kaybı'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Sürekli bölünmek "derin çalışma" (deep work) yapmanızı engeller. Her kesintiden sonra odaklanmak ortalama 20-25 dakika alır.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Erişilebilir olmakla, sınır koymak arasındaki dengeyi kurarlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Acil durumlar dışında bildirimlerinizin kapalı olduğu saatler belirleyin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Sürekli size sorarak kendi karar alma kaslarını tembelleştirirler.'}],note:'Aşırı erişilebilirlik, ekibi size bağımlı hale getirir.'},
+      B:{title:'Yapılandırılmış İletişim ✓',summary:'Hem ekibin sorularına yanıt verir hem de odak zamanınızı korur.',tags:['Odaklanma','Zaman Bloklama'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Etkili zaman yönetimi odaklanma sürelerini korumayı gerektirir. Sorular için belirli zaman dilimleri oluşturmak hem sizin hem de ekibin verimliliğini artırır.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'Günde iki kez 30 dakikalık "açık kapı" saati ilan edin. Acil olmayan soruları bu saatlerde topluca çözün.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Gerçek acil durumlarda size nasıl ulaşacaklarının iletişim protokolünü netleştirin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Çalışanlar küçük sorunları kendi başlarına çözmeyi ya da biriktirip sormayı öğrenir, özerklik artar.'}],note:'Zamanınızı yönetmezseniz, başkaları sizin adınıza yönetir.'},
+      C:{title:'İletişimi Koparmak',summary:'Kendi zamanınızı korur ama ekibin işini durdurur.',tags:['İletişimsizlik'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Soruları tamamen görmezden gelmek çalışanların hata yapmasına veya işlerin bütünüyle durmasına neden olur.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'İletişimi kesmez, sadece süreçleri yapılandırırlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Ekibe açıkça hangi saatlerde meşgul olduğunuzu şeffafça söyleyin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'"Bizi umursamıyor" algısı motivasyonu ve güveni zedeler.'}],note:'Liderliğin bedeli ekipten gelen talepleri yönetmektir, yok saymak değil.'},
+      D:{title:'Aşırı Bürokrasi',summary:'Hızı düşürür ve gereksiz iş yükü yaratır.',tags:['Bürokrasi'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Her basit soru için yazılı onay istemek ekibi yavaşlatır, sizin de e-posta veya mesaj kutunuzu işin içinden çıkılmaz hale getirir.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Süreçleri yavaşlatmak yerine doğru yetki devri yaparlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Küçük kararları kendilerinin alabilmesi için onlara karar alma ilkeleri (guidelines) verin.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Çeviklik kaybolur, çok basit işler bile günler sürmeye başlar.'}],note:'Kurallar işi kolaylaştırmalıdır, daha da zorlaştırmamalı.'}
+    }
+  },
+  time_new5:{
+    badge:'⏱️ Zaman Yönetimi',title:'Stratejik Zaman',
+    subtitle:'Operasyonel ve stratejik işler arasındaki dengeyi kurma.',competency:'Zaman Yönetimi',
+    scenario:'Şirketinizde yeni bir büyüme stratejisi üzerinde çalışılıyor. Ancak günlük operasyonel işler zamanınızın büyük kısmını alıyor. Bu nedenle stratejik planlama toplantıları için yeterince hazırlık yapamadığınızı fark ediyorsunuz.',
+    question:'Bir lider olarak nasıl bir karar alırsınız?',
+    choices:[
+      {letter:'A',text:'Operasyonel işlere odaklanmaya devam edersiniz.'},
+      {letter:'B',text:'Takvimde stratejik düşünme ve planlama için özel zaman blokları ayırırsınız.'},
+      {letter:'C',text:'Stratejik işleri üst yönetime bırakırsınız.'},
+      {letter:'D',text:'Stratejik konuları ekip toplantılarında hızlıca ele alırsınız.'}
+    ],
+    feedbacks:{
+      A:{title:'Operasyonel Tuzak',summary:'Bugünü kurtarır ama yarının fırsatlarını kaçırır.',tags:['Vizyon Eksikliği'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Sadece günlük işlere odaklanmak, takımın ve şirketin uzun vadeli büyümesini durdurur.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Günlük krizlerin ötesine geçip, geleceği şekillendiren stratejilere vakit ayırırlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Operasyonel işlerin bir kısmını ekibe devrederek zaman yaratın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Stratejisiz kalan ekip, zamanla sadece "hamallık" yaptığını hissetmeye başlar.'}],note:'Lider, sadece yangın söndüren değil, yangının çıkmasını önleyecek sistemi kuran kişidir.'},
+      B:{title:'Stratejik Zaman Bloklama ✓',summary:'Geleceği planlamak için kasten ve bilinçli zaman ayırır.',tags:['Stratejik Düşünme'],cards:[{icon:'✅',type:'insight',title:'Neden Güçlü?',text:'Etkili liderler zamanlarını yalnızca operasyonel işlere değil, geleceği şekillendiren stratejik düşünmeye de ayırırlar. Zaman bloklama bu konuda çok etkilidir.'},{icon:'🎯',type:'action',title:'Nasıl Uygulanır?',text:'Takviminize haftalık 90 dakikalık kesintisiz "Strateji Saati" koyun ve o saatte bağlantınızı tamamen kesin.'},{icon:'⚡',type:'warning',title:'Dikkat',text:'Bu bloklara kendi kendinize sadık kalmanız ve iptal etmemeniz çok kritiktir.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Uzun vadeli vizyonu olan bir lider, ekibine güven ve heyecan verir.'}],note:'Geleceğe yatırım yapmayan bir yönetici, sürekli geçmişin sorunlarıyla boğuşmak zorunda kalır.'},
+      C:{title:'Sorumluluktan Kaçınma',summary:'Liderlik rolünü reddedip sadece uygulayıcı olmaya razı olmaktır.',tags:['Yetki Devri (Yanlış)'],cards:[{icon:'🚫',type:'warning',title:'Neden Sınırlı?',text:'Strateji sadece üst yönetimin işi değildir. Kendi biriminizin stratejisini üretmemek yetersizlik algısı yaratır.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Üst yönetimin vizyonunu kendi birimlerinin stratejisine dönüştürürler.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Üst yönetime sormak yerine, onlara kendi hazırladığınız stratejik taslağınızı sunun.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'"Bizim yöneticimizin masada sesi yok" algısı size olan saygıyı azaltır.'}],note:'Stratejiyi sadece yukarıya bırakmak, kendi etki alanınızı kendi elinizle küçültmektir.'},
+      D:{title:'Yüzeysel Çözüm',summary:'Derinlik gerektiren konuları aceleye getirir.',tags:['Yüzeysellik'],cards:[{icon:'⚠️',type:'warning',title:'Neden Sınırlı?',text:'Stratejik planlama ayaküstü ya da günlük operasyon toplantısı arasında yapılamayacak kadar kapsamlı bir düşünme mesaisidir.'},{icon:'💡',type:'insight',title:'Etkili Liderler',text:'Farklı düşünme biçimleri için farklı toplantı formatları kullanırlar.'},{icon:'🔄',type:'action',title:'Alternatif',text:'Operasyonel toplantı ile strateji toplantısını takvimde ve zihinlerde net olarak ayırın.'},{icon:'👥',type:'impact',title:'Takım Etkisi',text:'Gelecek hedeflerinin ve vizyonun ciddiye alınmadığı hissiyatı oluşur.'}],note:'Hızlı ve ayaküstü alınmış stratejik kararlar genellikle hatalı varsayımlara dayanır.'}
+    }
+  }
+};
+
+// ═══ CASE FLOW ═══
+function startCase(id, fromTest = false) {
+  selectedChoice = null;
+  currentCaseData = cases[id];
+  if (!currentCaseData) return;
+  document.getElementById('cBadge').textContent = currentCaseData.badge;
+  document.getElementById('cTitle').textContent = currentCaseData.title;
+  document.getElementById('cSubtitle').textContent = currentCaseData.subtitle || '';
+  document.getElementById('cScenario').textContent = currentCaseData.scenario;
+  document.getElementById('cQuestion').textContent = currentCaseData.question;
+  document.getElementById('cChoices').innerHTML = currentCaseData.choices.map(c => `
+    <div class="choice-full" onclick="selectChoice(this,'${c.letter}')">
+      <span class="lt">${c.letter}</span><span class="ct">${c.text}</span>
+    </div>`).join('');
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').style.display = '';
+  document.getElementById('feedbackSection').classList.remove('visible');
+  document.getElementById('aiThinking').style.display = 'none';
+  document.querySelectorAll('.choice-full').forEach(c => c.style.pointerEvents = '');
+
+  // Test mode UI
+  if (testMode) {
+    updateTestProgress();
+    document.getElementById('caseBreadcrumb').style.display = '';
+  } else {
+    document.getElementById('testProgressBar').classList.remove('show');
+    const bc = document.getElementById('caseBreadcrumb');
+    bc.style.display = '';
+    bc.onclick = () => showPage('library');
+    bc.innerHTML = '← <span>Vaka Kütüphanesi</span>';
+  }
+
+  showPage('case');
+}
+
+function selectChoice(el, letter) {
+  document.querySelectorAll('.choice-full').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedChoice = letter;
+  document.getElementById('submitBtn').disabled = false;
+}
+
+async function submitChoice() {
+  if (!selectedChoice || !currentCaseData) return;
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').style.display = 'none';
+  document.querySelectorAll('.choice-full').forEach(c => c.style.pointerEvents = 'none');
+
+  const staticFB = currentCaseData.feedbacks?.[selectedChoice];
+  if (staticFB) {
+    renderFeedback(staticFB);
+  } else {
+    document.getElementById('aiThinking').style.display = 'flex';
+    try {
+      const fb = await callAIFeedback(currentCaseData, selectedChoice,
+        currentCaseData.choices.find(c=>c.letter===selectedChoice)?.text || '');
+      document.getElementById('aiThinking').style.display = 'none';
+      renderFeedback(fb);
+    } catch(e) {
+      document.getElementById('aiThinking').style.display = 'none';
+      renderFeedback({title:'Analiz Tamamlandı',summary:'Seçiminiz değerlendirildi.',tags:['Liderlik','Gelişim'],cards:[
+        {icon:'💡',type:'insight',title:'Yaklaşımınız',text:'Seçtiğiniz yaklaşım bazı durumlar için uygun olabilir. Her liderlik kararı bağlama göre değişir.'},
+        {icon:'🔄',type:'action',title:'Genel Öneri',text:'Farklı senaryolarda farklı yaklaşımlar deneyin. Her vaka liderlik perspektifinizi genişletir.'},
+        {icon:'👥',type:'impact',title:'Ekip Dinamikleri',text:'Kararlarınızın ekibiniz üzerindeki etkisini her zaman göz önünde bulundurun.'},
+        {icon:'📈',type:'warning',title:'Gelişim Alanı',text:'Bu yetkinlikte daha fazla pratik için kütüphaneden benzer vakalar seçin.'}
+      ],note:'Liderlik öğrenme yolculuğu süreklidir. Her vaka yeni bir perspektif kazandırır.'});
+    }
+  }
+}
+
+async function callAIFeedback(caseData, letter, choiceText) {
+  const r = await fetch('/api/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    model:'claude-sonnet-4-20250514',max_tokens:1000,
+    messages:[{role:'user',content:`Sen bir liderlik gelişimi uzmanısın. Yönetici "${letter}" seçeneğini seçti.
+
+VAKA: ${caseData.title}
+Senaryo: ${caseData.scenario}
+Seçilen karar (${letter}): ${choiceText}
+
+Gelişim odaklı, doğru/yanlış mantığı kullanmayan Türkçe geri bildirim üret.
+
+SADECE JSON yaz, başka hiçbir şey ekleme:
+{"title":"yaklaşım adı","summary":"tek cümlelik nüanslı değerlendirme","tags":["etiket1","etiket2"],"cards":[{"icon":"⚠️","type":"warning","title":"Neden Sınırlı Kalabilir?","text":"..."},{"icon":"💡","type":"insight","title":"Etkili Liderler Ne Yapar?","text":"..."},{"icon":"🔄","type":"action","title":"Alternatif Davranış","text":"..."},{"icon":"👥","type":"impact","title":"Takım Üzerindeki Etkisi","text":"..."}],"note":"ilgili liderlik modeli"}`}]
+  })});
+  const d = await r.json();
+  const t = d.content.map(i=>i.text||'').join('').replace(/```json|```/g,'').trim();
+  return JSON.parse(t);
+}
+
+function renderFeedback(fb) {
+  document.getElementById('fbHeader').innerHTML = `
+    <h3>${fb.title}</h3><p>${fb.summary}</p>
+    <div class="fb-tags">${fb.tags.map(t=>`<span class="fb-tag">${t}</span>`).join('')}</div>`;
+  document.getElementById('fbCards').innerHTML = fb.cards.map(c=>`
+    <div class="fb-card"><div class="fbi">${c.icon}</div><h4 class="${c.type}">${c.title}</h4><p>${c.text}</p></div>`).join('');
+  document.getElementById('fbNote').textContent = fb.note;
+  document.getElementById('feedbackSection').classList.add('visible');
+
+  // ── Record detailed stats ──
+  stats.completed++;
+  const comp = currentCaseData?.competency || 'Genel';
+  stats.competencies[comp] = (stats.competencies[comp]||0) + 1;
+  if (!stats.compChoices[comp]) stats.compChoices[comp] = [];
+  const isEffective = (fb.tags||[]).some(t => t.toLowerCase().includes('güçlü') || t.toLowerCase().includes('✓') || t.toLowerCase().includes('etkin') || fb.title.includes('✓'));
+  stats.compChoices[comp].push({
+    choice: selectedChoice,
+    caseTitle: currentCaseData?.title || '',
+    feedbackTitle: fb.title,
+    feedbackSummary: fb.summary,
+    isEffective
+  });
+
+  stats.history.push({
+    title: currentCaseData?.title || 'Vaka',
+    comp,
+    choice: selectedChoice,
+    choiceText: currentCaseData?.choices?.find(c=>c.letter===selectedChoice)?.text || '',
+    feedbackTitle: fb.title,
+    feedbackSummary: fb.summary,
+    timestamp: new Date().toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'})
+  });
+
+  stats.recent.unshift({ title: currentCaseData?.title || 'Vaka', comp });
+  if (stats.recent.length > 5) stats.recent.pop();
+
+  // Show nav link + dashboard CTA after first case
+  if (stats.completed >= 1) {
+    document.getElementById('nav-report-link').style.display = '';
+    document.getElementById('reportCTA').style.display = '';
+  }
+
+  // ── Test mode: record result + update next button ──
+  if (testMode) {
+    testResults.push({
+      caseId: TEST_CASES[testStep],
+      caseTitle: currentCaseData?.title || 'Vaka',
+      comp,
+      choice: selectedChoice,
+      feedbackTitle: fb.title,
+      isEffective
+    });
+
+    // Mark current dot as done
+    const dots = document.getElementById('tpbDots').children;
+    if (dots[testStep]) { dots[testStep].classList.remove('active'); dots[testStep].classList.add('done'); }
+
+    const isLast = testStep >= TEST_CASES.length - 1;
+    document.getElementById('nextActions').innerHTML = isLast
+      ? `<button class="btn-outline" onclick="testMode=false;showPage('test')">← Testi Bırak</button>
+         <button class="btn-primary" style="background:var(--amber)" onclick="showTestResult()">Sonuçları Gör →</button>`
+      : `<button class="btn-outline" onclick="testMode=false;showPage('test')">← Testi Bırak</button>
+         <button class="btn-primary" style="background:var(--amber)" onclick="testStep++;loadTestCase()">Sonraki Vaka → <span style="opacity:.65;font-size:12px;">${testStep+2}/5</span></button>`;
+  } else {
+    document.getElementById('nextActions').innerHTML =
+      `<button class="btn-outline" onclick="showPage('library')">← Kütüphaneye Dön</button>
+       <button class="btn-primary" onclick="showPage('library')">Başka Vaka Dene →</button>`;
+  }
+
+  setTimeout(()=>document.getElementById('feedbackSection').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+function filterCases(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.case-card').forEach(card => {
+    const match = cat==='all' || card.dataset.cat===cat || card.dataset.cat2===cat;
+    card.style.display = match ? 'flex' : 'none';
+  });
+}
+
+// ═══ DASHBOARD ═══
+function updateDashboard() {
+  const banner = document.getElementById('guideBanner');
+  if (banner) banner.style.display = stats.completed > 0 ? 'none' : '';
+  document.getElementById('dashCompleted').textContent = stats.completed;
+
+  const xp = Math.min(stats.completed * 10, 100);
+  document.getElementById('xpBar').style.width = xp + '%';
+
+  if(stats.completed >= 1) document.getElementById('badge0')?.classList.replace('locked','unlocked');
+  if(stats.completed >= 5) document.getElementById('badge2')?.classList.replace('locked','unlocked');
+
+  const comps = stats.competencies;
+  const keys = Object.keys(comps);
+  if(keys.length > 0) {
+    const max = Math.max(...Object.values(comps));
+    document.getElementById('dashBars').innerHTML = keys.map(k=>{
+      const pct = Math.round((comps[k]/Math.max(max,1))*100);
+      return `<div class="cbar-item">
+        <div class="cbar-header"><span class="cbar-name">${k}</span><span class="cbar-score">${comps[k]} vaka</span></div>
+        <div class="cbar-track"><div class="cbar-fill fill-s" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+  }
+
+  if(stats.recent.length > 0) {
+    document.getElementById('dashRecent').innerHTML = stats.recent.map(r=>`
+      <div class="recent-item">
+        <div class="ri-info">
+          <div class="ri-dot" style="background:var(--sage)"></div>
+          <div><div class="ri-title">${r.title.substring(0,42)}</div><div class="ri-comp">${r.comp}</div></div>
+        </div>
+        <div class="ri-score" style="color:var(--sage)">✓</div>
+      </div>`).join('');
+  }
+}
+
+// ═══ REPORT ═══
+async function buildReport() {
+  if (stats.completed === 0) {
+    document.getElementById('reportLocked').style.display = 'block';
+    document.getElementById('reportContent').style.display = 'none';
+    return;
+  }
+
+  document.getElementById('reportLocked').style.display = 'none';
+  document.getElementById('reportContent').style.display = 'block';
+
+  // Meta
+  const now = new Date().toLocaleDateString('tr-TR', {day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('reportDate').textContent = now;
+  document.getElementById('reportCaseCount').textContent = stats.completed;
+  document.getElementById('reportCompCount').textContent = Object.keys(stats.competencies).length;
+
+  // Summary
+  document.getElementById('rsTotalCases').textContent = stats.completed;
+  const compEntries = Object.entries(stats.competencies).sort((a,b)=>b[1]-a[1]);
+  const strongest = compEntries[0];
+  const weakest = compEntries[compEntries.length-1];
+  document.getElementById('rsStrongCount').textContent = strongest ? strongest[1] : '—';
+  document.getElementById('rsStrongName').textContent = strongest ? strongest[0] : '—';
+  document.getElementById('rsDevelopCount').textContent = weakest && compEntries.length > 1 ? weakest[1] : '—';
+  document.getElementById('rsDevelopName').textContent = weakest && compEntries.length > 1 ? weakest[0] : 'Çeşitlendir';
+  document.getElementById('rsVariety').textContent = Object.keys(stats.competencies).length;
+
+  // Matrix
+  buildMatrix(compEntries);
+
+  // Patterns
+  buildPatterns();
+
+  // History
+  buildHistory();
+
+  // AI Analysis
+  await buildAIAnalysis();
+}
+
+function buildMatrix(entries) {
+  const compIcons = {'Etkin Dinleme':'👂','Delegasyon':'🎯','Zaman Yönetimi':'⏱️','Çatışma Yönetimi':'⚔️','Koçluk ve Gelişim':'💬','Zor Geri Bildirim':'🗣️','Eskalasyon Yönetimi':'⚡','İş Birliği':'🤝','Problem Çözme':'🔍','Karar Verme':'📈','Genel':'✦'};
+  const max = Math.max(...entries.map(e=>e[1]), 1);
+
+  document.getElementById('matrixGrid').innerHTML = entries.map(([k, v], i) => {
+    const pct = Math.round((v / max) * 100);
+    const tier = i === 0 ? 'strength' : i === entries.length-1 && entries.length > 2 ? 'low' : 'develop';
+    const fillCls = tier === 'strength' ? 'fill-strong' : tier === 'low' ? 'fill-low' : 'fill-medium';
+    const tagCls = tier === 'strength' ? 'tag-strength' : tier === 'low' ? 'tag-low' : 'tag-develop';
+    const tagTxt = tier === 'strength' ? 'Güçlü Alan' : tier === 'low' ? 'Odak Alanı' : 'Gelişiyor';
+    const choices = stats.compChoices[k] || [];
+    const effectiveCount = choices.filter(c=>c.isEffective).length;
+    return `<div class="matrix-row ${tier}">
+      <div class="matrix-icon">${compIcons[k]||'✦'}</div>
+      <div class="matrix-info">
+        <div class="matrix-name">${k}</div>
+        <div class="matrix-detail">${v} vaka tamamlandı · ${effectiveCount > 0 ? effectiveCount + ' güçlü yaklaşım' : 'Gelişim odaklı'}</div>
+      </div>
+      <div class="matrix-right">
+        <div class="matrix-score" style="color:${tier==='strength'?'var(--sage)':tier==='low'?'var(--rust)':'var(--amber)'}">${v}</div>
+        <div class="matrix-bar"><div class="matrix-bar-fill ${fillCls}" style="width:${pct}%"></div></div>
+        <span class="matrix-tag ${tagCls}">${tagTxt}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function buildPatterns() {
+  const patterns = [];
+
+  // Pattern: avoidance tendency
+  const avoidComps = Object.entries(stats.compChoices).filter(([k, choices]) =>
+    choices.some(c => c.feedbackTitle.toLowerCase().includes('kaçın') || c.feedbackTitle.toLowerCase().includes('beklem') || c.feedbackTitle.toLowerCase().includes('görmezden'))
+  );
+  if (avoidComps.length > 0) {
+    patterns.push({
+      icon: '🔎',
+      title: 'Kaçınma Eğilimi Gözlemlendi',
+      text: `${avoidComps.map(([k])=>k).join(', ')} alanlarında zor durumları erteleyici yaklaşımlar seçtiniz. Liderlikte erken müdahale çoğunlukla uzun vadeli maliyeti düşürür. Bu alanlarda kasıtlı pratik yapmanız faydalı olacaktır.`
+    });
+  }
+
+  // Pattern: direct approach tendency
+  const directComps = Object.entries(stats.compChoices).filter(([k, choices]) =>
+    choices.some(c => c.feedbackTitle.toLowerCase().includes('yüzleşme') || c.feedbackTitle.toLowerCase().includes('eleştiri') || c.feedbackTitle.toLowerCase().includes('doğrudan'))
+  );
+  if (directComps.length > 0) {
+    patterns.push({
+      icon: '⚡',
+      title: 'Yüksek Doğrudanlık Eğilimi',
+      text: `Bazı vakalarda çok hızlı ve doğrudan yaklaşımlar seçtiniz. Doğrudanlık önemli bir liderlik özelliği, ancak ilişki ve bağlam kurulmadan verilmesi çalışanı savunmaya itebilir. "Önce anla, sonra paylaş" ilkesini güçlendirmeye odaklanın.`
+    });
+  }
+
+  // Pattern: strong approach
+  const strongComps = Object.entries(stats.compChoices).filter(([k, choices]) =>
+    choices.some(c => c.isEffective)
+  );
+  if (strongComps.length > 0) {
+    patterns.push({
+      icon: '✅',
+      title: 'Güçlü Liderlik Yaklaşımları',
+      text: `${strongComps.map(([k])=>k).join(', ')} alanlarında etkili liderlik davranışları sergilettiniz. Bu yetkinliklerdeki içgüdülerinize güvenebilirsiniz. Bu güçlü yaklaşımları diğer alanlara da taşıyabilirsiniz.`
+    });
+  }
+
+  // Breadth pattern
+  const variety = Object.keys(stats.competencies).length;
+  if (variety >= 3) {
+    patterns.push({
+      icon: '🌐',
+      title: 'Geniş Yetkinlik Keşfi',
+      text: `${variety} farklı yetkinlik alanında vaka çözdünüz. Bu, liderlik anlayışınızın geniş bir perspektife sahip olduğunu gösterir. Şimdi her alanda derinleşme zamanı: en çok ilginizi çeken 2-3 yetkinlikte daha fazla vaka çözün.`
+    });
+  }
+
+  if (patterns.length === 0) {
+    patterns.push({
+      icon: '🌱',
+      title: 'Liderlik Yolculuğunuz Başlıyor',
+      text: 'Daha fazla vaka tamamladıkça davranış örüntüleriniz netleşecek ve daha kişiselleştirilmiş içgörüler ortaya çıkacak.'
+    });
+  }
+
+  document.getElementById('patternsGrid').innerHTML = patterns.map(p => `
+    <div class="pattern-card">
+      <h4>${p.icon} ${p.title}</h4>
+      <p>${p.text}</p>
+    </div>`).join('');
+}
+
+function buildHistory() {
+  if (stats.history.length === 0) {
+    document.getElementById('historyRows').innerHTML = '<div style="padding:20px;text-align:center;color:var(--mist);font-size:13px;">Henüz vaka tamamlanmadı.</div>';
+    return;
+  }
+  document.getElementById('historyRows').innerHTML = [...stats.history].reverse().map(h => `
+    <div class="history-row">
+      <div>
+        <div class="hr-title">${h.title}</div>
+        <div class="hr-comp">${h.feedbackTitle}</div>
+      </div>
+      <div style="font-size:12px;color:var(--slate);font-weight:500;">${h.comp}</div>
+      <div class="hr-choice">${h.choice}</div>
+    </div>`).join('');
+}
+
+async function buildAIAnalysis() {
+  document.getElementById('aiAnalysisLoading').style.display = 'flex';
+  document.getElementById('aiAnalysisContent').classList.remove('show');
+
+  if (stats.completed === 0) return;
+
+  // Build summary for AI
+  const compSummary = Object.entries(stats.competencies)
+    .map(([k,v]) => `${k}: ${v} vaka`)
+    .join(', ');
+
+  const choiceSummary = Object.entries(stats.compChoices)
+    .map(([k, choices]) => {
+      const effective = choices.filter(c=>c.isEffective).length;
+      const titles = choices.map(c=>c.feedbackTitle).join(' | ');
+      return `${k} (${choices.length} vaka, ${effective} güçlü yaklaşım): ${titles}`;
+    }).join('\n');
+
+  const historySummary = stats.history
+    .map(h => `"${h.title}" [${h.comp}] → Seçim: ${h.choice} → ${h.feedbackTitle}: ${h.feedbackSummary}`)
+    .join('\n');
+
+  const prompt = `Sen deneyimli bir liderlik gelişimi koçusun. Bir yönetici liderlik simülasyon platformunda aşağıdaki vakaları tamamladı. Bu verilere dayanarak kapsamlı, kişiselleştirilmiş ve gelişim odaklı bir analiz yap.
+
+TAMAMLANAN VAKALAR (${stats.completed} vaka):
+${historySummary}
+
+YETKİNLİK DAĞILIMI:
+${compSummary}
+
+DETAYLI SEÇİM ANALİZİ:
+${choiceSummary}
+
+Lütfen SADECE aşağıdaki JSON formatında analiz yaz. Türkçe olsun. Samimi, yapıcı ve kişiselleştirilmiş olsun. Genel değil, bu kişinin verilerine özgü olsun.
+
+{
+  "profile": "Bu kişinin genel liderlik profilini 3-4 cümleyle anlat. Hangi eğilimleri öne çıkıyor? Hangi güçlü noktalara ve hangi gelişim alanlarına sahip? Somut ve bağlama özgü ol.",
+  "strengths": ["Güçlü yön 1", "Güçlü yön 2", "Güçlü yön 3"],
+  "focusAreas": ["Odaklanılacak alan 1", "Odaklanılacak alan 2"],
+  "recommendations": [
+    {"title": "Öneri 1 başlığı", "text": "Somut, uygulanabilir öneri. Bu kişinin verilerine özgü ol."},
+    {"title": "Öneri 2 başlığı", "text": "Somut, uygulanabilir öneri."},
+    {"title": "Öneri 3 başlığı", "text": "Somut, uygulanabilir öneri."}
+  ],
+  "actionPlan": "Önümüzdeki 30 gün için somut eylem planı. Bu kişinin gelişim alanlarına göre 3-4 adımlı bir plan yaz."
+}`;
+
+  try {
+    const r = await fetch('/api/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1500,
+        messages: [{role:'user', content: prompt}]
+      })
+    });
+    const d = await r.json();
+    const t = d.content.map(i=>i.text||'').join('').replace(/```json|```/g,'').trim();
+    const analysis = JSON.parse(t);
+
+    document.getElementById('aiProfile').textContent = analysis.profile;
+
+    document.getElementById('aiStrengths').innerHTML = (analysis.strengths||[])
+      .map(s=>`<span class="ai-strength-tag">${s}</span>`).join('');
+
+    document.getElementById('aiFocus').innerHTML = (analysis.focusAreas||[])
+      .map(f=>`<span class="ai-focus-tag">${f}</span>`).join('');
+
+    document.getElementById('aiRecs').innerHTML = (analysis.recommendations||[])
+      .map((rec,i)=>`<div class="ai-rec-item">
+        <div class="ai-rec-num">${i+1}</div>
+        <div class="ai-rec-text"><strong>${rec.title}</strong><br>${rec.text}</div>
+      </div>`).join('');
+
+    document.getElementById('aiActionPlan').textContent = analysis.actionPlan;
+
+    document.getElementById('aiAnalysisLoading').style.display = 'none';
+    document.getElementById('aiAnalysisContent').classList.add('show');
+
+  } catch(e) {
+    document.getElementById('aiAnalysisLoading').innerHTML = '<div style="color:rgba(255,255,255,.5);font-size:13px;">AI analizi şu an kullanılamıyor. Daha fazla vaka tamamlayarak tekrar deneyin.</div>';
+    console.error('AI analysis error:', e);
+  }
+}
+</script>
+</body>
+</html>
